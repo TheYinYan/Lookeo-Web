@@ -19,7 +19,10 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent, canActivate: [guestGuard]  },
   { path: 'register', component: RegisterComponent, canActivate: [guestGuard] },
   { path: 'home', component: HomeComponent, canActivate: [authGuard]  },
-  {
+  { path: 'wardrobe/new', component: NewItemComponent, canActivate: [authGuard] },
+  { path: 'wardrobe/item/:id', component: NewItemComponent, canActivate: [authGuard]},
+  { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},
+/*   {
     path: 'wardrobe',
     component: WardrobeComponent, canActivate: [authGuard],
     children: [
@@ -27,17 +30,19 @@ export const routes: Routes = [
       { path: 'item/:id', component: DetailItemComponent },
       { path: 'newItem/:id', component: NewItemComponent },
     ],
-  },
+  }, */
   { path: 'favoritos', component: FavoritesComponent, canActivate: [authGuard] },
   { path: 'probador', component: ProbadorComponent, canActivate: [authGuard] },
-  {
+  { path: 'outfits/:id', component: DetailOutfitComponent, canActivate: [authGuard]},
+  { path: 'outfits', component: OutfitsComponent, canActivate: [authGuard]},
+/*   {
     path: 'outfits',
     component: OutfitsComponent, canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'outfits', pathMatch: 'full' },
       { path: 'outfits/:id', component: DetailOutfitComponent },
     ],
-  },
+  }, */
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'error', component: ErrorComponent },
   { path: '**', redirectTo: 'error' }

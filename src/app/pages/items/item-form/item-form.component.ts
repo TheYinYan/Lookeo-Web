@@ -101,8 +101,8 @@ export class ItemFormComponent implements OnInit {
 
     const request$ =
       this.isEditMode && this.itemId != null
-        ? this.itemsService.putItem(this.itemId, { ...payload, id: this.itemId })
-        : this.itemsService.postItem(payload as Item);
+        ? this.itemsService.putItem(this.itemId, payload)
+        : this.itemsService.postItem(payload);
 
     request$.subscribe({
       next: () => {

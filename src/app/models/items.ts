@@ -8,3 +8,6 @@ export interface Item {
   notes: string;
   createdAt?: string;
 }
+
+export type CreateItemPayload = Omit<Item, 'id' | 'createdAt'>;
+export type UpdateItemPayload = Partial<CreateItemPayload>;

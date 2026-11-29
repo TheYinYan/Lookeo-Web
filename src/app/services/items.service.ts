@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Item, CreateItemPayload, UpdateItemPayload } from '../models/items';
 import { inject, Injectable } from '@angular/core';
-import { Item } from '../models/items';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -17,7 +17,7 @@ export class ItemsService {
     });
   }
 
-  postItem(item: Item): Observable<Item> {
+  postItem(item: CreateItemPayload): Observable<Item> {
     return this.http.post<Item>(this.apiUrl, item, { headers: this.getHeaders() });
   }
 
@@ -29,7 +29,7 @@ export class ItemsService {
     return this.http.get<Item>(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }
 
-  putItem(id: number, item: Item): Observable<Item> {
+  putItem(id: number, item: UpdateItemPayload): Observable<Item> {
     return this.http.put<Item>(`${this.apiUrl}/${id}`, item, { headers: this.getHeaders() });
   }
 

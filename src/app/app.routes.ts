@@ -21,7 +21,7 @@ export const routes: Routes = [
   { path: 'home', component: HomeComponent, canActivate: [authGuard]  },
   { path: 'wardrobe/new', component: NewItemComponent, canActivate: [authGuard] },
   { path: 'wardrobe/item/:id', component: DetailItemComponent, canActivate: [authGuard] },
-  { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},¡
+  { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},
   { path: 'favoritos', component: FavoritesComponent, canActivate: [authGuard] },
   { path: 'probador', component: ProbadorComponent, canActivate: [authGuard] },
   { path: 'outfits/:id', component: DetailOutfitComponent, canActivate: [authGuard]},

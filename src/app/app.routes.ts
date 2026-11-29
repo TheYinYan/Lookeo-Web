@@ -6,7 +6,6 @@ import { RegisterComponent } from './pages/auth/register/register.component';
 import { FavoritesComponent } from './pages/favorites/favorites.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { OutfitsComponent } from './pages/outfits/outfits.component';
-import { DetailItemComponent } from './pages/items/detail-item/detail-item.component';
 import { NewItemComponent } from './pages/items/new-item/new-item.component';
 import { DetailOutfitComponent } from './pages/outfits/detail-outfit/detail-outfit.component';
 import { authGuard } from './pages/auth/guards/authGuard';

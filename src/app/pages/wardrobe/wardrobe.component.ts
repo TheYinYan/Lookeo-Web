@@ -2,12 +2,11 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { ItemsService } from '../../services/items.service';
 import { Item } from '../../models/items';
-import { Users } from '../../models/users';
-import { HttpErrorResponse } from '@angular/common/http';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-wardrobe',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './wardrobe.component.html',
   styleUrl: './wardrobe.component.css',
 })
@@ -15,6 +14,7 @@ export class WardrobeComponent {
   constructor(
     private readonly itemsService: ItemsService,
     private readonly authService: AuthService,
+    private readonly router: Router,
   ) {}
 
   items: Item[] = [];
@@ -29,15 +29,8 @@ export class WardrobeComponent {
   }
 
   onClick(id: number) {
-    this.itemsService.getItem(id).subscribe({
-      next: (item: Item) => {
-        console.log(item);
-      },
-      error: (err: HttpErrorResponse) => {
-        console.error('Prenda no encontrada:', err);
-        alert('No se pudo encontrada la prenda');
-      },
-    });
+    this.openMenuId = null;
+    this.router.navigate(['/wardrobe/item', id]);
   }
 
   onOption(id: number) {

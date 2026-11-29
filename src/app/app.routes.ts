@@ -7,6 +7,7 @@ import { FavoritesComponent } from './pages/favorites/favorites.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { OutfitsComponent } from './pages/outfits/outfits.component';
 import { NewItemComponent } from './pages/items/new-item/new-item.component';
+import { DetailItemComponent } from './pages/items/detail-item/detail-item.component';
 import { DetailOutfitComponent } from './pages/outfits/detail-outfit/detail-outfit.component';
 import { authGuard } from './pages/auth/guards/authGuard';
 import { guestGuard } from './pages/auth/guards/guestGuard';
@@ -19,7 +20,7 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent, canActivate: [guestGuard] },
   { path: 'home', component: HomeComponent, canActivate: [authGuard]  },
   { path: 'wardrobe/new', component: NewItemComponent, canActivate: [authGuard] },
-  { path: 'wardrobe/item/:id', component: NewItemComponent, canActivate: [authGuard]},
+  { path: 'wardrobe/item/:id', component: DetailItemComponent, canActivate: [authGuard] },
   { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},
 /*   {
     path: 'wardrobe',

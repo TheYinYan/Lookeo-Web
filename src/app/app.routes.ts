@@ -21,28 +21,11 @@ export const routes: Routes = [
   { path: 'home', component: HomeComponent, canActivate: [authGuard]  },
   { path: 'wardrobe/new', component: NewItemComponent, canActivate: [authGuard] },
   { path: 'wardrobe/item/:id', component: DetailItemComponent, canActivate: [authGuard] },
-  { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},
-/*   {
-    path: 'wardrobe',
-    component: WardrobeComponent, canActivate: [authGuard],
-    children: [
-      { path: '', redirectTo: 'wardrobe', pathMatch: 'full' },
-      { path: 'item/:id', component: DetailItemComponent },
-      { path: 'newItem/:id', component: NewItemComponent },
-    ],
-  }, */
+  { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},¡
   { path: 'favoritos', component: FavoritesComponent, canActivate: [authGuard] },
   { path: 'probador', component: ProbadorComponent, canActivate: [authGuard] },
   { path: 'outfits/:id', component: DetailOutfitComponent, canActivate: [authGuard]},
   { path: 'outfits', component: OutfitsComponent, canActivate: [authGuard]},
-/*   {
-    path: 'outfits',
-    component: OutfitsComponent, canActivate: [authGuard],
-    children: [
-      { path: '', redirectTo: 'outfits', pathMatch: 'full' },
-      { path: 'outfits/:id', component: DetailOutfitComponent },
-    ],
-  }, */
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },
   { path: 'error', component: ErrorComponent },
   { path: '**', redirectTo: 'error' }

@@ -6,10 +6,12 @@ import { Router } from '@angular/router';
 import { Item } from '../../../models/items';
 import {
   DEFAULT_ITEM_IMAGE_URL,
+  ITEM_CATEGORIES,
   ITEM_COLORS,
   ITEM_SEASONS,
   ITEM_STYLES,
-  ITEM_TYPES,
+  ITEM_TYPES_BY_CATEGORY,
+  ItemCategory,
 } from '../../../models/item-options';
 import { ItemsService } from '../../../services/items.service';
 
@@ -28,10 +30,10 @@ export class ItemFormComponent implements OnInit {
   private readonly itemsService = inject(ItemsService);
   private readonly router = inject(Router);
 
-  readonly types = ITEM_TYPES;
   readonly colors = ITEM_COLORS;
   readonly seasons = ITEM_SEASONS;
   readonly styles = ITEM_STYLES;
+  readonly categories = ITEM_CATEGORIES;
 
   previewUrl = DEFAULT_ITEM_IMAGE_URL;
   isLoading = false;
@@ -41,6 +43,7 @@ export class ItemFormComponent implements OnInit {
 
   form = this.fb.nonNullable.group({
     type: ['', Validators.required],
+    category: ['', Validators.required],
     color: ['', Validators.required],
     season: ['', Validators.required],
     style: ['', Validators.required],
@@ -63,6 +66,7 @@ export class ItemFormComponent implements OnInit {
       next: (item) => {
         this.form.patchValue({
           type: item.type,
+          category: item.category,
           color: item.color[0] ?? '',
           season: item.season[0] ?? '',
           style: item.style[0] ?? '',
@@ -83,6 +87,7 @@ export class ItemFormComponent implements OnInit {
     const value = this.form.getRawValue();
     return {
       type: value.type,
+      category: value.category,
       color: [value.color],
       season: [value.season],
       style: [value.style],
@@ -123,8 +128,19 @@ export class ItemFormComponent implements OnInit {
     this.router.navigate(['/wardrobe']);
   }
 
+  get availableTypes(): readonly string[] {
+    const category = this.form.controls.category.value as ItemCategory | '';
+    if (!category) return [];
+    return ITEM_TYPES_BY_CATEGORY[category] ?? [];
+  }
+
+  onCategoryChange(): void {
+    this.form.controls.type.setValue('');
+  }
+
   get selectedTags(): string[] {
     const { color, style, season } = this.form.getRawValue();
     return [color, style, season].filter(Boolean);
   }
+
 }

@@ -59,13 +59,30 @@
         <form class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="onSubmit()">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="form-control w-full">
+              <span class="label-text mb-1 text-[#A6A6A0]">Categoria</span>
+              <select
+                class="select w-full border-0 bg-[#2C2C2C] text-white"
+                formControlName="category"
+                (change)="onCategoryChange()"
+              >
+                <option value="" disabled>Selecciona</option>
+                @for (c of categories; track c) {
+                  <option [value]="c">{{ c }}</option>
+                }
+              </select>
+              @if (form.controls.category.touched && form.controls.category.invalid) {
+                <span class="mt-1 text-xs text-error">La categoría es obligatoria</span>
+              }
+            </label>
+
+            <label class="form-control w-full">
               <span class="label-text mb-1 text-[#A6A6A0]">Tipo</span>
               <select
                 class="select w-full border-0 bg-[#2C2C2C] text-white"
                 formControlName="type"
               >
                 <option value="" disabled>Selecciona</option>
-                @for (t of types; track t) {
+                @for (t of availableTypes; track t) {
                   <option [value]="t">{{ t }}</option>
                 }
               </select>

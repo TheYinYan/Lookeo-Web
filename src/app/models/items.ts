@@ -1,6 +1,7 @@
 export interface Item {
   id: number;
   type: string;
+  category: string;
   color: string[];
   season: string[];
   style: string[];

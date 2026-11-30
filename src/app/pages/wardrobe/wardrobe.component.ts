@@ -5,10 +5,12 @@ import { Item } from '../../models/items';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
+  ITEM_CATEGORIES,
   ITEM_COLORS,
   ITEM_SEASONS,
   ITEM_STYLES,
-  ITEM_TYPES,
+  ITEM_TYPES_BY_CATEGORY,
+  ItemCategory,
   WARDROBE_CATEGORY_TABS,
 } from '../../models/item-options';
 
@@ -31,13 +33,14 @@ export class WardrobeComponent {
   IsError: boolean = false;
   openMenuId: number | null = null;
 
-  readonly types = ITEM_TYPES;
+  readonly categories = ITEM_CATEGORIES;
   readonly colors = ITEM_COLORS;
   readonly seasons = ITEM_SEASONS;
   readonly styles = ITEM_STYLES;
   readonly categoryTabs = WARDROBE_CATEGORY_TABS;
 
   search = '';
+  filterCategory = '';
   filterType = '';
   filterColor = '';
   filterSeason = '';
@@ -94,6 +97,16 @@ export class WardrobeComponent {
     });
   }
 
+  get availableFilterTypes(): readonly string[] {
+    const category = this.filterCategory as ItemCategory | '';
+    if (!category) return [];
+    return ITEM_TYPES_BY_CATEGORY[category] ?? [];
+  }
+
+  onFilterCategoryChange(): void {
+    this.filterType = '';
+  }
+
   get filteredItems(): Item[] {
     const q = this.search.trim().toLowerCase();
 
@@ -103,7 +116,10 @@ export class WardrobeComponent {
         item.type.toLowerCase().includes(q) ||
         (item.notes ?? '').toLowerCase().includes(q);
 
-      const matchesType = !this.filterType || item.type === this.filterType;
+      const matchesFilterCategory =
+        !this.filterCategory || item.category === this.filterCategory;
+      const matchesType =
+        !this.filterType || item.type === this.filterType;
       const matchesColor =
         !this.filterColor || item.color.includes(this.filterColor);
       const matchesSeason =
@@ -113,10 +129,11 @@ export class WardrobeComponent {
 
       const tab = this.categoryTabs.find((t) => t.id === this.selectedCategoryId);
       const matchesCategory =
-        !tab || tab.types === null || (tab.types as readonly string[]).includes(item.type);
+        !tab || tab.categories === null || (tab.categories as readonly string[]).includes(item.category);
 
       return (
         matchesSearch &&
+        matchesFilterCategory &&
         matchesType &&
         matchesColor &&
         matchesSeason &&
@@ -134,9 +151,9 @@ export class WardrobeComponent {
 
   getCategoryCount(tabId: string): number {
     const tab = this.categoryTabs.find((t) => t.id === tabId);
-    if (!tab || tab.types === null) return this.items.length;
+    if (!tab || tab.categories === null) return this.items.length;
     return this.items.filter((item) =>
-    (tab.types as readonly string[]).includes(item.type),
+    (tab.categories as readonly string[]).includes(item.category),
     ).length;
   }
 

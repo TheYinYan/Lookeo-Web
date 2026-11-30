@@ -21,13 +21,25 @@
       [(ngModel)]="search"
     />
 
-    <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-5">
+      <select
+        class="select w-full border-0 bg-[#2C2C2C] text-white"
+        [(ngModel)]="filterCategory"
+        (ngModelChange)="onFilterCategoryChange()"
+      >
+        <option value="">Categoría: todas</option>
+        @for (c of categories; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+
       <select
         class="select w-full border-0 bg-[#2C2C2C] text-white"
         [(ngModel)]="filterType"
+        [disabled]="!filterCategory"
       >
         <option value="">Tipo: todos</option>
-        @for (t of types; track t) {
+        @for (t of availableFilterTypes; track t) {
           <option [value]="t">{{ t }}</option>
         }
       </select>
@@ -80,7 +92,7 @@
   }
 </div>
 
-<div class="prendas">
+<div class="items">
   @if (isLoading) {
     <p>Cargando prendas...</p>
   } @else {
@@ -118,7 +130,7 @@
         <div class="info">
           <h3>{{ item.notes || item.type }}</h3>
           <div class="meta">
-            <span>{{ item.type }} · {{ item.color }}</span>
+            <span>{{ item.category }} · {{ item.type }} · {{ item.color }}</span>
           </div>
         </div>
       </div>

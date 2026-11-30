@@ -62,7 +62,7 @@ export class WardrobeComponent {
     }
   }
 
-  eliminarPrenda(id: number) {
+  deleteItem(id: number) {
     if (confirm('¿Estás seguro de que quieres eliminar esta prenda?')) {
       this.itemsService.deleteItem(id).subscribe({
         next: () => {
@@ -138,6 +138,22 @@ export class WardrobeComponent {
     return this.items.filter((item) =>
     (tab.types as readonly string[]).includes(item.type),
     ).length;
+  }
+
+  toggleFavorite(item: Item): void {
+    const nextValue = !item.favorite;
+
+    item.favorite = nextValue;
+
+    this.itemsService.putItem(item.id, { favorite: nextValue }).subscribe({
+      next: (updated) => {
+        item.favorite = updated.favorite ?? nextValue;
+      },
+      error: () => {
+        item.favorite = !nextValue;
+        alert('No se pudo actualizar el favorito');
+      },
+    });
   }
 
 }

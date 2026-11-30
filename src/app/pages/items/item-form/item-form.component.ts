@@ -37,6 +37,7 @@ export class ItemFormComponent implements OnInit {
   isLoading = false;
   isSaving = false;
   errorMessage = '';
+  currentFavorite = false;
 
   form = this.fb.nonNullable.group({
     type: ['', Validators.required],
@@ -67,6 +68,7 @@ export class ItemFormComponent implements OnInit {
           style: item.style[0] ?? '',
           notes: item.notes ?? '',
         });
+        this.currentFavorite = item.favorite ?? false;
         this.previewUrl = item.imgUrl[0] || DEFAULT_ITEM_IMAGE_URL;
         this.isLoading = false;
       },
@@ -86,6 +88,7 @@ export class ItemFormComponent implements OnInit {
       style: [value.style],
       imgUrl: [this.previewUrl || DEFAULT_ITEM_IMAGE_URL],
       notes: value.notes.trim(),
+      favorite: this.currentFavorite,
     };
   }
 

@@ -1,4 +1,4 @@
-export const ITEM_TYPES = ['Camisa', 'Pantalón', 'Zapatos', 'Abrigo'] as const;
+export const ITEM_TYPES = ['Parte superior', 'Parte inferior', 'Calzado', 'Complementos'] as const;
 export const ITEM_COLORS = ['Blanco', 'Negro', 'Azul', 'Rojo'] as const;
 export const ITEM_SEASONS = ['Primavera', 'Verano', 'Otoño', 'Invierno'] as const;
 export const ITEM_STYLES = ['Casual', 'Formal', 'Deportivo'] as const;
@@ -8,10 +8,10 @@ export const DEFAULT_ITEM_IMAGE_URL =
 
 export const WARDROBE_CATEGORY_TABS = [
   { id: 'all', label: 'Todas las prendas', types: null },
-  { id: 'tops', label: 'Parte superior', types: ['Camisa'] },
-  { id: 'bottoms', label: 'Parte inferior', types: ['Pantalón'] },
-  { id: 'shoes', label: 'Calzado', types: ['Zapatos'] },
-  { id: 'coats', label: 'Abrigos', types: ['Abrigo'] },
+  { id: 'tops', label: 'Parte superior', types: ['Parte superior'] },
+  { id: 'bottoms', label: 'Parte inferior', types: ['Parte inferior'] },
+  { id: 'shoes', label: 'Calzado', types: ['Calzado'] },
+  { id: 'accesories', label: 'Abrigos', types: ['Complementos'] },
 ] as const;
 
 export type ItemType = (typeof ITEM_TYPES)[number];

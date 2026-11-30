@@ -87,13 +87,27 @@
     @for (item of filteredItems; track item.id) {
       <div class="cardPrenda">
         <div class="img">
+
           <img [src]="item.imgUrl[0]" [alt]="item.type" (click)="onClick(item.id)" />
+
+          <button
+            type="button"
+            class="menu-btn fav-btn"
+            [class.active]="item.favorite"
+            (click)="toggleFavorite(item); $event.stopPropagation()"
+          >
+            {{ item.favorite ? '♥' : '♡' }}
+          </button>
+
           <div class="menu-container">
-            <button class="menu-btn" (click)="onOption(item.id)">...</button>
+            <button
+              type="button"
+              class="menu-btn"
+              (click)="onOption(item.id)">...</button>
             @if (openMenuId === item.id) {
               <div class="dropdown-menu">
                 <button (click)="onClick(item.id)">Editar</button>
-                <button class="delete-btn" (click)="eliminarPrenda(item.id)">
+                <button class="delete-btn" (click)="deleteItem(item.id)">
                   Eliminar
                 </button>
               </div>

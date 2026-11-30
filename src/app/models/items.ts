@@ -7,6 +7,7 @@ export interface Item {
   imgUrl: string[];
   notes: string;
   createdAt?: string;
+  favorite: boolean;
 }
 
 export type CreateItemPayload = Omit<Item, 'id' | 'createdAt'>;

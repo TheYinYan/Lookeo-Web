@@ -1,0 +1,21 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a{
+  padding-left: 1rem;
+}
+
+app-register,
+app-login,
+app-home {
+  display: block;
+  flex: 1;
+}
+
+app-footer {
+  display: block;
+  margin-top: auto;
+}

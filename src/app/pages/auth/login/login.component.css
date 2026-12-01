@@ -1,0 +1,249 @@
+:host {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 0.5rem;
+}
+
+.logo-container img {
+  width: 100px;
+  height: 100px;
+}
+
+.email-from label,
+.password-from label {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 40px 12px 40px;
+  border: 1px solid var(--lookeo-gray);
+  background-color: var(--lookeo-dark-gray);
+  color: var(--lookeo-white);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  box-sizing: border-box;
+}
+
+.input-wrapper input::placeholder {
+  font-family: "Inter", sans-serif;
+  color: var(--lookeo-gray);
+  opacity: 1;
+}
+
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--lookeo-white);
+  -webkit-box-shadow: 0 0 0 1000px var(--lookeo-dark-gray) inset;
+  box-shadow: 0 0 0 1000px var(--lookeo-dark-gray) inset;
+  caret-color: var(--lookeo-white);
+}
+
+.input-wrapper input {
+  color-scheme: dark;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  background-color: var(--lookeo-dark-gray);
+  color: var(--lookeo-white);
+}
+
+.alerta {
+  color: #ff4d4d;
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin: 4px 0 0 0;
+  display: block;
+  text-shadow: 0 0 5px rgba(255, 77, 77, 0.2);
+}
+
+.invalid-control {
+  border: 1px solid #ff4d4d !important;
+  border-color: #ff4d4d !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.25) !important;
+}
+
+.icono {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.eye img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.7;
+}
+
+form {
+  max-width: 500px;
+  margin: 20px auto;
+  font-family: "Inter", sans-serif;
+}
+
+.name-from,
+.email-from,
+.password-from {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.button-container {
+  padding-top: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: var(--lookeo-gold);
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px 0 0 0;
+}
+
+button:disabled {
+  background-color: var(--lookeo-gray);
+  cursor: not-allowed;
+}
+
+.bottom-text {
+  display: block;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--lookeo-gray);
+  margin-bottom: 20px;
+}
+
+.terms-wrapper {
+  margin-top: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--lookeo-gray);
+  gap: 10px;
+  margin: 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--lookeo-gold);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.terms-text {
+  font-weight: 400;
+  color: var(--lookeo-gray);
+
+}
+
+.terms-text a {
+  color: var(--lookeo-gold);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.forgot-link {
+  font-size: 0.8rem;
+  color: var(--lookeo-gold);
+  text-align: center;
+  margin: 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--lookeo-gold);
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--lookeo-gold);
+}
+
+.btn:disabled {
+  background-color: var(--lookeo-dark-gray);
+  color: var(--lookeo-gray);
+  cursor: not-allowed;
+}
+
+.login-link {
+  font-size: 13px;
+  color: var(--lookeo-gray);
+  text-align: center;
+  margin-top: 25px;
+}
+
+.login-link a {
+  color: var(--lookeo-gold);
+  text-decoration: none;
+  font-weight: bold;
+}

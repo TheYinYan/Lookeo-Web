@@ -1,0 +1,19 @@
+.header-logo {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+.header-logo img {
+  width: 80px;
+  height: 80px;
+}
+
+.logo-text {
+  color: var(--lookeo-gold);
+  font-size: 3rem;
+  font-weight: 400;
+}

@@ -1,11 +1,47 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Users } from '../../../models/users';
+import { AuthService } from '../../../services/auth.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AuthResponse } from '../../../models/auth-response';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-register',
-  imports: [],
+  standalone: true,
+  imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.css'
+  styleUrl: './register.component.css',
 })
 export class RegisterComponent {
+  confirmPassword = '';
+  showPassword: boolean = false;
+  showConfirmPassword: boolean = false;
+  termsAccepted: boolean = false;
 
+  constructor( private readonly router :Router, private readonly authService: AuthService ) {}
+
+  user: Users = {
+    name: '',
+    email: '',
+    password: '',
+  };
+
+  IsError: boolean = false;
+  errorMessage: string = '';
+
+  onRegister() {
+    this.authService.postRegister(this.user).subscribe({
+      next:  (response: AuthResponse) => {
+        this.authService.saveSession(response);
+        this.router.navigate(['/home'])
+      },
+      error: (err: HttpErrorResponse) => {
+        this.IsError = true;
+        this.errorMessage =
+          err.status === 409 ? 'Email ya registrado' : 'Error inesperado';
+      },
+    });
+  }
 }

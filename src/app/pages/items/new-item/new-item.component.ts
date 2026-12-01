@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
+import { ItemFormComponent } from '../item-form/item-form.component';
 
 @Component({
   selector: 'app-new-item',
-  imports: [],
+  standalone: true,
+  imports: [ItemFormComponent],
   templateUrl: './new-item.component.html',
-  styleUrl: './new-item.component.css'
 })
-export class NewItemComponent {
-
-}
+export class NewItemComponent {}

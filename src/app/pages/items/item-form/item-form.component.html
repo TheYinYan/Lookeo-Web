@@ -27,32 +27,46 @@
             alt="Vista previa de la prenda"
             class="aspect-4/5 w-full object-cover"
           />
-          <span
-            class="badge absolute left-3 top-3 border-0 bg-black text-white"
-          >
-            ✓ Foto lista
-          </span>
+          @if (hasCustomImage) {
+            <span class="badge absolute left-3 top-3 border-0 bg-black text-white">
+              ✓ Foto lista
+            </span>
+          }
         </div>
+
+        <label for="item-photo-input" class="sr-only">
+          Subir foto de la prenda
+        </label>
+        <input
+          id="item-photo-input"
+          #fileInput
+          type="file"
+          class="hidden"
+          accept="image/jpeg,image/png"
+          (change)="onFileSelected($event)"
+        />
 
         <div class="flex flex-wrap gap-3">
           <button
             type="button"
             class="btn border-0 bg-[#2C2C2C] text-white"
-            disabled
+            [disabled]="isUploading"
+            (click)="fileInput.click()"
           >
-            Subir foto
+            {{ isUploading ? 'Subiendo...' : 'Subir foto' }}
           </button>
-          <button
-            type="button"
-            class="btn border-0 bg-[#2C2C2C] text-white"
-            disabled
-          >
+
+          <!-- Cámara real = móvil; en web puedes dejarlo disabled o usar capture -->
+          <button type="button" class="btn border-0 bg-[#2C2C2C] text-white" disabled>
             Tomar foto
           </button>
         </div>
+
+        @if (uploadError) {
+          <p class="text-xs text-error">{{ uploadError }}</p>
+        }
         <p class="text-xs text-[#A6A6A0]">
-          JPG o PNG · Hasta 10 MB. Una prenda por foto. (Cloudinary en el
-          próximo sprint)
+          JPG o PNG · Hasta 10 MB. Una prenda por foto.
         </p>
 
         <div class="rounded-xl bg-[#2C2C2C] p-4 text-sm text-[#A6A6A0]">
@@ -209,7 +223,7 @@
             <button
               type="submit"
               class="btn border-0 bg-[#D4AF37] text-black"
-              [disabled]="isSaving"
+              [disabled]="isSaving || isUploading"
             >
               {{ isSaving ? "Guardando..." : "Guardar prenda" }}
             </button>

@@ -86,6 +86,7 @@ export class ItemFormComponent implements OnInit {
         this.isLoading = false;
       },
       error: () => {
+        this.router.navigate(['/wardrobe/new']);
         this.errorMessage = 'No se pudo cargar la prenda';
         this.isLoading = false;
       },

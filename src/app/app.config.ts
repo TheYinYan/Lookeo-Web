@@ -11,7 +11,15 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(),  
-     { provide: LOCALE_ID, useValue: 'es' } 
+    provideHttpClient(),
+     { provide: LOCALE_ID, useValue: 'es' }
   ]
 };
+
+export const CLOUDINARY = {
+  cloudName: 'dvukjslv7',
+  uploadPreset: 'lookeo_items',
+  maxBytes: 10 * 1024 * 1024,
+  acceptedTypes: ['image/jpeg', 'image/png'] as const,
+};
+

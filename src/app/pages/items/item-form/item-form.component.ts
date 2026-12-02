@@ -14,6 +14,8 @@ import {
   ItemCategory,
 } from '../../../models/item-options';
 import { ItemsService } from '../../../services/items.service';
+import { CloudinaryUploadService } from '../../../services/cloudinary-upload.service';
+
 
 @Component({
   selector: 'app-item-form',
@@ -29,6 +31,7 @@ export class ItemFormComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly itemsService = inject(ItemsService);
   private readonly router = inject(Router);
+  private readonly cloudinaryUpload = inject(CloudinaryUploadService);
 
   readonly colors = ITEM_COLORS;
   readonly seasons = ITEM_SEASONS;
@@ -40,6 +43,10 @@ export class ItemFormComponent implements OnInit {
   isSaving = false;
   errorMessage = '';
   currentFavorite = false;
+
+  isUploading = false;
+  uploadError = '';
+  hasCustomImage = false;
 
   form = this.fb.nonNullable.group({
     type: ['', Validators.required],
@@ -74,6 +81,8 @@ export class ItemFormComponent implements OnInit {
         });
         this.currentFavorite = item.favorite ?? false;
         this.previewUrl = item.imgUrl[0] || DEFAULT_ITEM_IMAGE_URL;
+        this.hasCustomImage =
+          !!item.imgUrl[0] && item.imgUrl[0] !== DEFAULT_ITEM_IMAGE_URL;
         this.isLoading = false;
       },
       error: () => {
@@ -141,6 +150,37 @@ export class ItemFormComponent implements OnInit {
   get selectedTags(): string[] {
     const { color, style, season } = this.form.getRawValue();
     return [color, style, season].filter(Boolean);
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    this.uploadError = '';
+    this.isUploading = true;
+    try {
+      this.cloudinaryUpload.uploadImage(file).subscribe({
+        next: (url) => {
+          this.previewUrl = url;
+          this.hasCustomImage = true;
+          this.isUploading = false;
+          input.value = '';
+        },
+        error: (err) => {
+          this.isUploading = false;
+          this.uploadError =
+            err?.error?.error?.message ||
+            err?.message ||
+            'No se pudo subir la imagen';
+          input.value = '';
+        },
+      });
+    } catch (err) {
+      this.isUploading = false;
+      this.uploadError =
+        err instanceof Error ? err.message : 'Archivo no válido';
+      input.value = '';
+    }
   }
 
 }

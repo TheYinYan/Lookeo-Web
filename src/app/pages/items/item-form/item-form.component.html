@@ -3,41 +3,70 @@
 } @else {
   <div class="mx-auto max-w-6xl px-4 py-8 text-white">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-2">
-
       <section class="flex flex-col gap-4">
         <div>
           <p class="text-xs font-semibold tracking-widest text-[#D4AF37]">
-            {{ isEditMode ? 'DETALLE DE PRENDA' : 'HAZ ESPACIO A LO QUE TE GUSTA' }}
+            {{
+              isEditMode ? "DETALLE DE PRENDA" : "HAZ ESPACIO A LO QUE TE GUSTA"
+            }}
           </p>
           <h1 class="titulo mt-2 text-4xl">
-            {{ isEditMode ? 'Editar prenda' : 'Nueva prenda' }}
+            {{ isEditMode ? "Editar prenda" : "Nueva prenda" }}
           </h1>
           <p class="mt-2 text-sm text-[#A6A6A0]">
-            Una foto, unos detalles y lista para formar parte de tus próximos conjuntos.
+            Una foto, unos detalles y lista para formar parte de tus próximos
+            conjuntos.
           </p>
         </div>
 
-        <div class="relative mx-auto max-w-sm overflow-hidden rounded-2xl bg-[#2C2C2C]">
+        <div
+          class="relative mx-auto max-w-sm overflow-hidden rounded-2xl bg-[#2C2C2C]"
+        >
           <img
             [src]="previewUrl"
             alt="Vista previa de la prenda"
-            class="aspect-[4/5] w-full object-cover"
+            class="aspect-4/5 w-full object-cover"
           />
-          <span class="badge absolute left-3 top-3 border-0 bg-black text-white">
-            ✓ Foto lista
-          </span>
+          @if (hasCustomImage) {
+            <span class="badge absolute left-3 top-3 border-0 bg-black text-white">
+              ✓ Foto lista
+            </span>
+          }
         </div>
 
+        <label for="item-photo-input" class="sr-only">
+          Subir foto de la prenda
+        </label>
+        <input
+          id="item-photo-input"
+          #fileInput
+          type="file"
+          class="hidden"
+          accept="image/jpeg,image/png"
+          (change)="onFileSelected($event)"
+        />
+
         <div class="flex flex-wrap gap-3">
-          <button type="button" class="btn border-0 bg-[#2C2C2C] text-white" disabled>
-            Subir foto
+          <button
+            type="button"
+            class="btn border-0 bg-[#2C2C2C] text-white"
+            [disabled]="isUploading"
+            (click)="fileInput.click()"
+          >
+            {{ isUploading ? 'Subiendo...' : 'Subir foto' }}
           </button>
+
+          <!-- Cámara real = móvil; en web puedes dejarlo disabled o usar capture -->
           <button type="button" class="btn border-0 bg-[#2C2C2C] text-white" disabled>
             Tomar foto
           </button>
         </div>
+
+        @if (uploadError) {
+          <p class="text-xs text-error">{{ uploadError }}</p>
+        }
         <p class="text-xs text-[#A6A6A0]">
-          JPG o PNG · Hasta 10 MB. Una prenda por foto. (Cloudinary en el próximo sprint)
+          JPG o PNG · Hasta 10 MB. Una prenda por foto.
         </p>
 
         <div class="rounded-xl bg-[#2C2C2C] p-4 text-sm text-[#A6A6A0]">
@@ -56,7 +85,11 @@
           </p>
         </div>
 
-        <form class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <form
+          class="flex flex-col gap-5"
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+        >
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="form-control w-full">
               <span class="label-text mb-1 text-[#A6A6A0]">Categoria</span>
@@ -70,8 +103,12 @@
                   <option [value]="c">{{ c }}</option>
                 }
               </select>
-              @if (form.controls.category.touched && form.controls.category.invalid) {
-                <span class="mt-1 text-xs text-error">La categoría es obligatoria</span>
+              @if (
+                form.controls.category.touched && form.controls.category.invalid
+              ) {
+                <span class="mt-1 text-xs text-error"
+                  >La categoría es obligatoria</span
+                >
               }
             </label>
 
@@ -87,7 +124,9 @@
                 }
               </select>
               @if (form.controls.type.touched && form.controls.type.invalid) {
-                <span class="mt-1 text-xs text-error">El tipo es obligatorio</span>
+                <span class="mt-1 text-xs text-error"
+                  >El tipo es obligatorio</span
+                >
               }
             </label>
 
@@ -103,7 +142,9 @@
                 }
               </select>
               @if (form.controls.color.touched && form.controls.color.invalid) {
-                <span class="mt-1 text-xs text-error">El color es obligatorio</span>
+                <span class="mt-1 text-xs text-error"
+                  >El color es obligatorio</span
+                >
               }
             </label>
 
@@ -118,8 +159,12 @@
                   <option [value]="s">{{ s }}</option>
                 }
               </select>
-              @if (form.controls.season.touched && form.controls.season.invalid) {
-                <span class="mt-1 text-xs text-error">La temporada es obligatoria</span>
+              @if (
+                form.controls.season.touched && form.controls.season.invalid
+              ) {
+                <span class="mt-1 text-xs text-error"
+                  >La temporada es obligatoria</span
+                >
               }
             </label>
 
@@ -135,7 +180,9 @@
                 }
               </select>
               @if (form.controls.style.touched && form.controls.style.invalid) {
-                <span class="mt-1 text-xs text-error">El estilo es obligatorio</span>
+                <span class="mt-1 text-xs text-error"
+                  >El estilo es obligatorio</span
+                >
               }
             </label>
           </div>
@@ -152,7 +199,10 @@
           @if (selectedTags.length) {
             <div class="flex flex-wrap gap-2">
               @for (tag of selectedTags; track tag) {
-                <span class="badge border-0 bg-[#2C2C2C] px-3 py-3 text-white">{{ tag }}</span>
+                <span
+                  class="badge border-0 bg-[#2C2C2C] px-3 py-3 text-white"
+                  >{{ tag }}</span
+                >
               }
             </div>
           }
@@ -173,15 +223,13 @@
             <button
               type="submit"
               class="btn border-0 bg-[#D4AF37] text-black"
-              [disabled]="isSaving"
+              [disabled]="isSaving || isUploading"
             >
-              {{ isSaving ? 'Guardando...' : 'Guardar prenda' }}
+              {{ isSaving ? "Guardando..." : "Guardar prenda" }}
             </button>
           </div>
         </form>
       </section>
-
     </div>
   </div>
 }
-

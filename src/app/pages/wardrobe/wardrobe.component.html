@@ -14,7 +14,9 @@
 
 <div class="px-8 mb-4">
   <div class="flex flex-col gap-3">
+    <label for="wardrobe-search" class="sr-only">Buscar una prenda</label>
     <input
+      id="wardrobe-search"
       type="text"
       class="input w-full border-0 bg-[#2C2C2C] text-white"
       placeholder="Buscar una prenda..."
@@ -22,62 +24,81 @@
     />
 
     <div class="grid grid-cols-1 gap-3 md:grid-cols-5">
-      <select
-        class="select w-full border-0 bg-[#2C2C2C] text-white"
-        [(ngModel)]="filterCategory"
-        (ngModelChange)="onFilterCategoryChange()"
-      >
-        <option value="">Categoría: todas</option>
-        @for (c of categories; track c) {
-          <option [value]="c">{{ c }}</option>
-        }
-      </select>
+      <div class="flex flex-col gap-1">
+        <label for="filter-category" class="sr-only">Categoría</label>
+        <select
+          id="filter-category"
+          class="select w-full border-0 bg-[#2C2C2C] text-white"
+          [(ngModel)]="filterCategory"
+          (ngModelChange)="onFilterCategoryChange()"
+        >
+          <option value="">Categoría: todas</option>
+          @for (c of categories; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </div>
 
-      <select
-        class="select w-full border-0 bg-[#2C2C2C] text-white"
-        [(ngModel)]="filterType"
-        [disabled]="!filterCategory"
-      >
-        <option value="">Tipo: todos</option>
-        @for (t of availableFilterTypes; track t) {
-          <option [value]="t">{{ t }}</option>
-        }
-      </select>
+      <div class="flex flex-col gap-1">
+        <label for="filter-type" class="sr-only">Tipo</label>
+        <select
+          id="filter-type"
+          class="select w-full border-0 bg-[#2C2C2C] text-white"
+          [(ngModel)]="filterType"
+          [disabled]="!filterCategory"
+        >
+          <option value="">Tipo: todos</option>
+          @for (t of availableFilterTypes; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+      </div>
 
-      <select
-        class="select w-full border-0 bg-[#2C2C2C] text-white"
-        [(ngModel)]="filterColor"
-      >
-        <option value="">Color: todos</option>
-        @for (c of colors; track c) {
-          <option [value]="c">{{ c }}</option>
-        }
-      </select>
+      <div class="flex flex-col gap-1">
+        <label for="filter-color" class="sr-only">Color</label>
+        <select
+          id="filter-color"
+          class="select w-full border-0 bg-[#2C2C2C] text-white"
+          [(ngModel)]="filterColor"
+        >
+          <option value="">Color: todos</option>
+          @for (c of colors; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </div>
 
-      <select
-        class="select w-full border-0 bg-[#2C2C2C] text-white"
-        [(ngModel)]="filterSeason"
-      >
-        <option value="">Temporada: todas</option>
-        @for (s of seasons; track s) {
-          <option [value]="s">{{ s }}</option>
-        }
-      </select>
+      <div class="flex flex-col gap-1">
+        <label for="filter-season" class="sr-only">Temporada</label>
+        <select
+          id="filter-season"
+          class="select w-full border-0 bg-[#2C2C2C] text-white"
+          [(ngModel)]="filterSeason"
+        >
+          <option value="">Temporada: todas</option>
+          @for (s of seasons; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+      </div>
 
-      <select
-        class="select w-full border-0 bg-[#2C2C2C] text-white"
-        [(ngModel)]="filterStyle"
-      >
-        <option value="">Estilo: todos</option>
-        @for (st of styles; track st) {
-          <option [value]="st">{{ st }}</option>
-        }
-      </select>
+      <div class="flex flex-col gap-1">
+        <label for="filter-style" class="sr-only">Estilo</label>
+        <select
+          id="filter-style"
+          class="select w-full border-0 bg-[#2C2C2C] text-white"
+          [(ngModel)]="filterStyle"
+        >
+          <option value="">Estilo: todos</option>
+          @for (st of styles; track st) {
+            <option [value]="st">{{ st }}</option>
+          }
+        </select>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Pestañas categoría -->
 <div class="filtros">
   @for (tab of categoryTabs; track tab.id) {
     <button
@@ -99,8 +120,14 @@
     @for (item of filteredItems; track item.id) {
       <div class="cardPrenda">
         <div class="img">
-
-          <img [src]="item.imgUrl[0]" [alt]="item.type" (click)="onClick(item.id)" />
+          <button
+            type="button"
+            class="h-full w-full border-0 bg-transparent p-0"
+            [attr.aria-label]="'Ver ' + item.type"
+            (click)="onClick(item.id)"
+          >
+            <img [src]="item.imgUrl[0]" alt="" />
+          </button>
 
           <button
             type="button"
@@ -108,14 +135,13 @@
             [class.active]="item.favorite"
             (click)="toggleFavorite(item); $event.stopPropagation()"
           >
-            {{ item.favorite ? '♥' : '♡' }}
+            {{ item.favorite ? "♥" : "♡" }}
           </button>
 
           <div class="menu-container">
-            <button
-              type="button"
-              class="menu-btn"
-              (click)="onOption(item.id)">...</button>
+            <button type="button" class="menu-btn" (click)="onOption(item.id)">
+              ...
+            </button>
             @if (openMenuId === item.id) {
               <div class="dropdown-menu">
                 <button (click)="onClick(item.id)">Editar</button>
@@ -130,7 +156,9 @@
         <div class="info">
           <h3>{{ item.notes || item.type }}</h3>
           <div class="meta">
-            <span>{{ item.category }} · {{ item.type }} · {{ item.color }}</span>
+            <span
+              >{{ item.category }} · {{ item.type }} · {{ item.color }}</span
+            >
           </div>
         </div>
       </div>

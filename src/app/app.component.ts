@@ -31,4 +31,8 @@ export class AppComponent {
   };
 
   constructor(public readonly authService: AuthService, public readonly router :Router) {}
+
+  checkRoute( url: string): boolean {
+    return !isNaN(Number(url.split('/')[3]));
+  }
 }

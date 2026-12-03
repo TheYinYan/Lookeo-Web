@@ -2,10 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Item } from '../../models/items';
 import { ItemsService } from '../../services/items.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-favorites',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './favorites.component.html',
   styleUrl: './favorites.component.css',
 })

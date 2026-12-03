@@ -1,9 +1,8 @@
 @if (authService.getSession()?.token) {
   @if (router.url === '/error') {
     <!-- Página de error: sin header ni nav -->
-  } @else if (router.url === '/profile') {
+   } @else if (router.url === '/wardrobe/new' || this.checkRoute(router.url)){
     <app-header-2></app-header-2>
-    <app-nav></app-nav>
   } @else {
     <app-header-2></app-header-2>
     <app-nav></app-nav>

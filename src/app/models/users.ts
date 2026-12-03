@@ -2,5 +2,6 @@ export interface Users {
   id?: number;
   name: string;
   email: string;
-  password: string;
+  password?: string;
+  imageUrl?: string | null;
 }

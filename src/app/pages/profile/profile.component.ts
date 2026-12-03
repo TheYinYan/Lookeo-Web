@@ -75,4 +75,56 @@ export class ProfileComponent implements OnInit {
       },
     });
   }
+
+  onAvatarSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const okTypes = ['image/jpeg', 'image/png'];
+    if (!okTypes.includes(file.type)) {
+      this.errorMessage = 'Sólo se permiten JPG o PNG';
+      input.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      this.errorMessage = 'La imagen no puede superar 5 MB';
+      input.value = '';
+      return;
+    }
+
+    this.errorMessage = '';
+    this.isUploadingAvatar = true;
+
+    this.profileService.uploadAvatar(file).subscribe({
+      next: (user) => {
+        this.avatarUrl = user.imageUrl ?? null;
+        this.userName = user.name;
+        this.userEmail = user.email;
+        this.isUploadingAvatar = false;
+
+        // Actualiza la sesión para que la foto persista al recargar
+        const session = this.authService.getSession();
+        if (session) {
+          this.authService.saveSession({
+            ...session,
+            user: {
+              ...session.user,
+              name: user.name,
+              email: user.email,
+              imageUrl: user.imageUrl ?? null,
+            },
+          });
+        }
+
+        input.value = '';
+      },
+      error: () => {
+        this.isUploadingAvatar = false;
+        this.errorMessage = 'No se pudo subir la foto de perfil';
+        input.value = '';
+      },
+    });
+  }
+
 }

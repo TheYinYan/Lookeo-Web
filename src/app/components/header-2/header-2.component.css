@@ -5,6 +5,7 @@
   align-items: center;
   gap: 2rem;
   padding-top: 1rem;
+  position: relative;
 }
 
 .header-logo img {
@@ -16,4 +17,23 @@
   color: var(--lookeo-gold);
   font-size: 3rem;
   font-weight: 400;
+}
+
+.menu-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  position: absolute;
+  left: 19rem;
+  transition: transform 0.2s ease;
+}
+
+.back-arrow {
+  color: var(--lookeo-white);
+  font-size: 2rem;
+  font-weight: 300;
 }

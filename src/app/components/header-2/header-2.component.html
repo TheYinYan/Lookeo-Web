@@ -1,4 +1,10 @@
 <div class="header-logo">
+  @if (router.url === '/profile' || router.url === '/wardrobe/new' || this.checkRoute(router.url)) {
+    <button class="menu-button" (click)="goBack()">
+        <span class="back-arrow">←</span>
+    </button>
+  }
+
   <img src="assets/logo.svg" alt="Logo Lookeo" />
   <h3 class="logo-text">Lookeo</h3>
 </div>

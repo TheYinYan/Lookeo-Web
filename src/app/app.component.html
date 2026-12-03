@@ -1,15 +1,11 @@
 @if (authService.getSession()?.token) {
-  @if (router.url === '/error') {
-    <!-- Página de error: sin header ni nav -->
-  } @else if (router.url === '/profile') {
-    <app-header-2></app-header-2>
-    <app-nav></app-nav>
-  } @else {
+  @if (router.url !== "/error") {
     <app-header-2></app-header-2>
     <app-nav></app-nav>
   }
 } @else {
   <app-header-1></app-header-1>
 }
+
 <router-outlet />
 <app-footer></app-footer>

@@ -73,11 +73,16 @@
               <div
                 class="group relative aspect-4/5 overflow-hidden bg-[#2C2C2C]"
               >
-                <img
-                  [src]="item.imgUrl[0]"
-                  [alt]="item.type"
-                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
+                <a
+                  [routerLink]="['/wardrobe/item', item.id]"
+                  class="block h-full w-full"
+                >
+                  <img
+                    [src]="item.imgUrl[0]"
+                    [alt]="item.type"
+                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </a>
 
                 <button
                   type="button"

@@ -10,6 +10,14 @@
   --lookeo-white: #FFFFFF;
 }
 
+@theme inline {
+  --color-lookeo-black: var(--lookeo-black);
+  --color-lookeo-gold: var(--lookeo-gold);
+  --color-lookeo-gray: var(--lookeo-gray);
+  --color-lookeo-dark-gray: var(--lookeo-dark-gray);
+  --color-lookeo-white: var(--lookeo-white);
+}
+
 @font-face {
   font-family: "Inter";
   src: url("/assets/fonts/inter_18pt_regular.ttf") format("truetype");

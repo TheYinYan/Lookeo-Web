@@ -85,16 +85,6 @@ header {
   margin: 0 0 20px 0;
 }
 
-.titulo {
-  display: block;
-  color: var(--lookeo-white);
-  font-size: 40px;
-  font-weight: 400;
-  letter-spacing: 1px;
-  margin: 0;
-  padding: 15px 0;
-}
-
 .input-wrapper {
   position: relative;
   display: flex;

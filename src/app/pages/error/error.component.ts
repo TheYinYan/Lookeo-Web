@@ -5,6 +5,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-error',
   imports: [RouterLink],
   templateUrl: './error.component.html',
-  styleUrl: './error.component.css'
+  styleUrl: './error.component.css',
 })
 export class ErrorComponent {}

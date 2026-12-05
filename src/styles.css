@@ -63,9 +63,15 @@
 }
 
 app-root {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background-color: var(--lookeo-black);
+}
+
+app-footer {
+  display: block;
+  margin-top: auto;
 }
 
 html,

@@ -22,7 +22,6 @@ import { CloudinaryUploadService } from '../../../services/cloudinary-upload.ser
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './item-form.component.html',
-  styleUrl: './item-form.component.css',
 })
 export class ItemFormComponent implements OnInit {
   @Input({ required: true }) mode!: 'create' | 'edit';

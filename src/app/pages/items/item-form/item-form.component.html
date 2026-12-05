@@ -1,11 +1,11 @@
 @if (isLoading) {
-  <p class="p-8 text-center text-[#A6A6A0]">Cargando prenda...</p>
+  <p class="p-8 text-center text-lookeo-gray">Cargando prenda...</p>
 } @else {
-  <div class="mx-auto max-w-6xl px-4 py-8 text-white">
+  <div class="mx-auto max-w-6xl px-4 py-8 text-lookeo-white">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-2">
       <section class="flex flex-col gap-4">
         <div>
-          <p class="text-xs font-semibold tracking-widest text-[#D4AF37]">
+          <p class="text-xs font-semibold tracking-widest text-lookeo-gold">
             {{
               isEditMode ? "DETALLE DE PRENDA" : "HAZ ESPACIO A LO QUE TE GUSTA"
             }}
@@ -13,14 +13,14 @@
           <h1 class="titulo mt-2 text-4xl">
             {{ isEditMode ? "Editar prenda" : "Nueva prenda" }}
           </h1>
-          <p class="mt-2 text-sm text-[#A6A6A0]">
+          <p class="mt-2 text-sm text-lookeo-gray">
             Una foto, unos detalles y lista para formar parte de tus próximos
             conjuntos.
           </p>
         </div>
 
         <div
-          class="relative mx-auto max-w-sm overflow-hidden rounded-2xl bg-[#2C2C2C]"
+          class="relative mx-auto max-w-sm overflow-hidden rounded-2xl bg-lookeo-dark-gray"
         >
           <img
             [src]="previewUrl"
@@ -28,7 +28,7 @@
             class="aspect-4/5 w-full object-cover"
           />
           @if (hasCustomImage) {
-            <span class="badge absolute left-3 top-3 border-0 bg-black text-white">
+            <span class="badge absolute left-3 top-3 border-0 bg-lookeo-black text-lookeo-white">
               ✓ Foto lista
             </span>
           }
@@ -49,7 +49,7 @@
         <div class="flex flex-wrap gap-3">
           <button
             type="button"
-            class="btn border-0 bg-[#2C2C2C] text-white"
+            class="btn border-0 bg-lookeo-dark-gray text-lookeo-white"
             [disabled]="isUploading"
             (click)="fileInput.click()"
           >
@@ -57,7 +57,7 @@
           </button>
 
           <!-- Cámara real = móvil; en web puedes dejarlo disabled o usar capture -->
-          <button type="button" class="btn border-0 bg-[#2C2C2C] text-white" disabled>
+          <button type="button" class="btn border-0 bg-lookeo-dark-gray text-lookeo-white" disabled>
             Tomar foto
           </button>
         </div>
@@ -65,12 +65,12 @@
         @if (uploadError) {
           <p class="text-xs text-error">{{ uploadError }}</p>
         }
-        <p class="text-xs text-[#A6A6A0]">
+        <p class="text-xs text-lookeo-gray">
           JPG o PNG · Hasta 10 MB. Una prenda por foto.
         </p>
 
-        <div class="rounded-xl bg-[#2C2C2C] p-4 text-sm text-[#A6A6A0]">
-          <p class="font-medium text-[#D4AF37]">Que se vea tal como es.</p>
+        <div class="rounded-xl bg-lookeo-dark-gray p-4 text-sm text-lookeo-gray">
+          <p class="font-medium text-lookeo-gold">Que se vea tal como es.</p>
           <p class="mt-1">
             Elige un fondo liso, buena luz y encuadra la prenda completa.
           </p>
@@ -80,7 +80,7 @@
       <section class="flex flex-col gap-6 pt-12 lg:pt-28">
         <div>
           <h2 class="titulo text-3xl">Cuéntanos sobre ella</h2>
-          <p class="mt-2 text-sm text-[#A6A6A0]">
+          <p class="mt-2 text-sm text-lookeo-gray">
             Los detalles te ayudarán a encontrarla y combinarla.
           </p>
         </div>
@@ -92,9 +92,9 @@
         >
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="form-control w-full">
-              <span class="label-text mb-1 text-[#A6A6A0]">Categoria</span>
+              <span class="label-text mb-1 text-lookeo-gray">Categoria</span>
               <select
-                class="select w-full border-0 bg-[#2C2C2C] text-white"
+                class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
                 formControlName="category"
                 (change)="onCategoryChange()"
               >
@@ -113,9 +113,9 @@
             </label>
 
             <label class="form-control w-full">
-              <span class="label-text mb-1 text-[#A6A6A0]">Tipo</span>
+              <span class="label-text mb-1 text-lookeo-gray">Tipo</span>
               <select
-                class="select w-full border-0 bg-[#2C2C2C] text-white"
+                class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
                 formControlName="type"
               >
                 <option value="" disabled>Selecciona</option>
@@ -131,9 +131,9 @@
             </label>
 
             <label class="form-control w-full">
-              <span class="label-text mb-1 text-[#A6A6A0]">Color</span>
+              <span class="label-text mb-1 text-lookeo-gray">Color</span>
               <select
-                class="select w-full border-0 bg-[#2C2C2C] text-white"
+                class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
                 formControlName="color"
               >
                 <option value="" disabled>Selecciona</option>
@@ -149,9 +149,9 @@
             </label>
 
             <label class="form-control w-full">
-              <span class="label-text mb-1 text-[#A6A6A0]">Temporada</span>
+              <span class="label-text mb-1 text-lookeo-gray">Temporada</span>
               <select
-                class="select w-full border-0 bg-[#2C2C2C] text-white"
+                class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
                 formControlName="season"
               >
                 <option value="" disabled>Selecciona</option>
@@ -169,9 +169,9 @@
             </label>
 
             <label class="form-control w-full">
-              <span class="label-text mb-1 text-[#A6A6A0]">Estilo</span>
+              <span class="label-text mb-1 text-lookeo-gray">Estilo</span>
               <select
-                class="select w-full border-0 bg-[#2C2C2C] text-white"
+                class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
                 formControlName="style"
               >
                 <option value="" disabled>Selecciona</option>
@@ -188,9 +188,9 @@
           </div>
 
           <label class="form-control w-full">
-            <span class="label-text mb-1 text-[#A6A6A0]">Notas</span>
+            <span class="label-text mb-1 text-lookeo-gray">Notas</span>
             <textarea
-              class="textarea min-h-28 w-full border-0 bg-[#2C2C2C] text-white"
+              class="textarea min-h-28 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
               formControlName="notes"
               placeholder="Mi camiseta blanca favorita. Algodón, corte recto..."
             ></textarea>
@@ -200,7 +200,7 @@
             <div class="flex flex-wrap gap-2">
               @for (tag of selectedTags; track tag) {
                 <span
-                  class="badge border-0 bg-[#2C2C2C] px-3 py-3 text-white"
+                  class="badge border-0 bg-lookeo-dark-gray px-3 py-3 text-lookeo-white"
                   >{{ tag }}</span
                 >
               }
@@ -214,7 +214,7 @@
           <div class="mt-2 flex items-center justify-between gap-4">
             <button
               type="button"
-              class="btn btn-ghost text-[#A6A6A0]"
+              class="btn btn-ghost text-lookeo-gray"
               (click)="onCancel()"
             >
               Cancelar
@@ -222,7 +222,7 @@
 
             <button
               type="submit"
-              class="btn border-0 bg-[#D4AF37] text-black"
+              class="btn border-0 bg-lookeo-gold text-lookeo-black"
               [disabled]="isSaving || isUploading"
             >
               {{ isSaving ? "Guardando..." : "Guardar prenda" }}

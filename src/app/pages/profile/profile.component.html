@@ -1,10 +1,10 @@
 <main class="mx-auto w-full max-w-330 px-4 py-8 sm:px-8 lg:py-10">
   <header class="mb-8">
-    <p class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-[#D4AF37]">
+    <p class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-lookeo-gold">
       TU ESPACIO PERSONAL
     </p>
-    <h1 class="titulo text-4xl text-white sm:text-5xl">Mi perfil</h1>
-    <p class="mt-2 max-w-xl text-xs text-[#A6A6A0]">
+    <h1 class="titulo text-4xl text-lookeo-white sm:text-5xl">Mi perfil</h1>
+    <p class="mt-2 max-w-xl text-xs text-lookeo-gray">
       Tu estilo cambia contigo. Este es tu punto de partida.
     </p>
   </header>
@@ -13,18 +13,18 @@
     class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:gap-8"
   >
     <!-- Columna izquierda: tarjeta de perfil -->
-    <aside class="rounded-3xl bg-[#191914] p-6 sm:p-8">
+    <aside class="rounded-3xl bg-lookeo-surface p-6 sm:p-8">
       <div class="flex flex-col items-center text-center">
         <div class="relative mb-5">
           @if (avatarUrl) {
             <img
               [src]="avatarUrl"
               [alt]="'Foto de perfil de ' + userName"
-              class="size-28 rounded-full object-cover ring-1 ring-white/10 sm:size-32"
+              class="size-28 rounded-full object-cover ring-1 ring-lookeo-white/10 sm:size-32"
             />
           } @else {
             <div
-              class="grid size-28 place-items-center rounded-full bg-[#2C2C2C] text-[#A6A6A0] ring-1 ring-white/10 sm:size-32"
+              class="grid size-28 place-items-center rounded-full bg-lookeo-dark-gray text-lookeo-gray ring-1 ring-lookeo-white/10 sm:size-32"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -45,7 +45,7 @@
             </div>
           }
           <span
-            class="absolute bottom-1 right-1 grid size-8 place-items-center rounded-full bg-[#D4AF37] text-black shadow"
+            class="absolute bottom-1 right-1 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lookeo-black shadow"
             aria-hidden="true"
           >
             <svg
@@ -67,8 +67,8 @@
           </span>
         </div>
 
-        <h2 class="titulo text-3xl text-white">{{ userName }}</h2>
-        <p class="mt-2 flex items-center gap-1.5 text-xs text-[#A6A6A0]">
+        <h2 class="titulo text-3xl text-lookeo-white">{{ userName }}</h2>
+        <p class="mt-2 flex items-center gap-1.5 text-xs text-lookeo-gray">
           <span aria-hidden="true">⌖</span>
           {{ locationLabel }}
         </p>
@@ -86,7 +86,7 @@
         />
 
         <div
-          class="mt-5 flex flex-wrap items-center justify-center gap-5 text-xs text-[#D4AF37]"
+          class="mt-5 flex flex-wrap items-center justify-center gap-5 text-xs text-lookeo-gold"
         >
           <button
             type="button"
@@ -112,22 +112,22 @@
           <p class="mt-3 text-center text-xs text-error">{{ errorMessage }}</p>
         }
 
-        <div class="my-6 border-t border-white/8"></div>
+        <div class="my-6 border-t border-lookeo-white/8"></div>
 
         <dl class="space-y-4 text-sm">
           <div class="flex items-center justify-between gap-4">
-            <dt class="text-[#A6A6A0]">Nombre Usuario:</dt>
-            <dd class="text-right text-white">{{ userName }}</dd>
+            <dt class="text-lookeo-gray">Nombre Usuario:</dt>
+            <dd class="text-right text-lookeo-white">{{ userName }}</dd>
           </div>
           <div class="flex items-center justify-between gap-4">
-            <dt class="text-[#A6A6A0]">Ubicación:</dt>
-            <dd class="text-right text-white">{{ locationShort }}</dd>
+            <dt class="text-lookeo-gray">Ubicación:</dt>
+            <dd class="text-right text-lookeo-white">{{ locationShort }}</dd>
           </div>
         </dl>
 
         <button
           type="button"
-          class="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-4 py-3 text-sm text-white transition hover:bg-white/5"
+          class="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-lookeo-white/20 bg-transparent px-4 py-3 text-sm text-lookeo-white transition hover:bg-lookeo-white/5"
           disabled
         >
           <span aria-hidden="true">✎</span>
@@ -139,10 +139,10 @@
     <!-- Columna derecha: accesos -->
     <section>
       <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <h2 class="text-sm font-medium text-white sm:text-base">
+        <h2 class="text-sm font-medium text-lookeo-white sm:text-base">
           Todo tu estilo, aquí.
         </h2>
-        <p class="text-[10px] text-[#A6A6A0]">
+        <p class="text-[10px] text-lookeo-gray">
           {{ itemsCount }} prendas · {{ outfitsCount }} conjuntos
         </p>
       </div>
@@ -150,20 +150,20 @@
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <a
           routerLink="/home"
-          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-[#191914] p-5 transition hover:bg-[#1f1f19]"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
         >
           <div class="flex items-start justify-between">
-            <span class="text-xl text-[#D4AF37]" aria-hidden="true">☀</span>
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">☀</span>
           </div>
           <div class="flex items-end justify-between gap-3">
             <div>
-              <h3 class="text-base text-white">Conjuntos de hoy</h3>
-              <p class="mt-1 text-[10px] leading-relaxed text-[#A6A6A0]">
+              <h3 class="text-base text-lookeo-white">Conjuntos de hoy</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
                 Una propuesta para lo que te espera.
               </p>
             </div>
             <span
-              class="text-[#A6A6A0] transition group-hover:text-[#D4AF37]"
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
               aria-hidden="true"
               >→</span
             >
@@ -172,20 +172,20 @@
 
         <a
           routerLink="/probador"
-          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-[#191914] p-5 transition hover:bg-[#1f1f19]"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
         >
           <div class="flex items-start justify-between">
-            <span class="text-xl text-[#D4AF37]" aria-hidden="true">▢</span>
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">▢</span>
           </div>
           <div class="flex items-end justify-between gap-3">
             <div>
-              <h3 class="text-base text-white">Probador</h3>
-              <p class="mt-1 text-[10px] leading-relaxed text-[#A6A6A0]">
+              <h3 class="text-base text-lookeo-white">Probador</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
                 Descubre cómo te queda tu próximo look.
               </p>
             </div>
             <span
-              class="text-[#A6A6A0] transition group-hover:text-[#D4AF37]"
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
               aria-hidden="true"
               >→</span
             >
@@ -194,23 +194,23 @@
 
         <a
           routerLink="/wardrobe"
-          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-[#191914] p-5 transition hover:bg-[#1f1f19]"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
         >
           <div class="flex items-start justify-between">
-            <span class="text-xl text-[#D4AF37]" aria-hidden="true">◫</span>
-            <span class="text-[9px] font-medium tracking-widest text-[#D4AF37]">
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">◫</span>
+            <span class="text-[9px] font-medium tracking-widest text-lookeo-gold">
               {{ itemsCount }} PRENDAS
             </span>
           </div>
           <div class="flex items-end justify-between gap-3">
             <div>
-              <h3 class="text-base text-white">Mi Ropero ({{ itemsCount }})</h3>
-              <p class="mt-1 text-[10px] leading-relaxed text-[#A6A6A0]">
+              <h3 class="text-base text-lookeo-white">Mi Ropero ({{ itemsCount }})</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
                 Redescubre las prendas que ya tienes.
               </p>
             </div>
             <span
-              class="text-[#A6A6A0] transition group-hover:text-[#D4AF37]"
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
               aria-hidden="true"
               >→</span
             >
@@ -219,23 +219,23 @@
 
         <a
           routerLink="/outfits"
-          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-[#191914] p-5 transition hover:bg-[#1f1f19]"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
         >
           <div class="flex items-start justify-between">
-            <span class="text-xl text-[#D4AF37]" aria-hidden="true">♡</span>
-            <span class="text-[9px] font-medium tracking-widest text-[#D4AF37]">
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">♡</span>
+            <span class="text-[9px] font-medium tracking-widest text-lookeo-gold">
               {{ outfitsCount }} OUTFITS
             </span>
           </div>
           <div class="flex items-end justify-between gap-3">
             <div>
-              <h3 class="text-base text-white">Mis Outfits</h3>
-              <p class="mt-1 text-[10px] leading-relaxed text-[#A6A6A0]">
+              <h3 class="text-base text-lookeo-white">Mis Outfits</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
                 Los looks que quieres volver a llevar.
               </p>
             </div>
             <span
-              class="text-[#A6A6A0] transition group-hover:text-[#D4AF37]"
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
               aria-hidden="true"
               >→</span
             >
@@ -244,31 +244,31 @@
       </div>
 
       <div
-        class="mt-3 flex flex-col gap-4 rounded-2xl bg-[#191914] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+        class="mt-3 flex flex-col gap-4 rounded-2xl bg-lookeo-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <p class="text-[9px] font-semibold tracking-[0.2em] text-[#D4AF37]">
+          <p class="text-[9px] font-semibold tracking-[0.2em] text-lookeo-gold">
             TU ESTILO HABITUAL
           </p>
-          <p class="mt-1 text-sm text-white">Cómodo, sencillo y muy tuyo.</p>
+          <p class="mt-1 text-sm text-lookeo-white">Cómodo, sencillo y muy tuyo.</p>
         </div>
 
         <fieldset
-          class="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/30 p-1"
+          class="inline-flex items-center gap-1 rounded-full border border-lookeo-white/10 bg-lookeo-black/30 p-1"
         >
           <legend class="sr-only">Estilo habitual</legend>
 
           <button
             type="button"
             aria-pressed="true"
-            class="cursor-pointer rounded-full bg-[#D4AF37] px-4 py-1.5 text-xs font-medium text-black"
+            class="cursor-pointer rounded-full bg-lookeo-gold px-4 py-1.5 text-xs font-medium text-lookeo-black"
           >
             Casual
           </button>
           <button
             type="button"
             aria-pressed="false"
-            class="cursor-pointer rounded-full px-4 py-1.5 text-xs text-[#A6A6A0] transition hover:text-white"
+            class="cursor-pointer rounded-full px-4 py-1.5 text-xs text-lookeo-gray transition hover:text-lookeo-white"
           >
             Urbano
           </button>
@@ -278,7 +278,7 @@
       <div class="mt-6 flex justify-end">
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center gap-2 bg-transparent p-0 text-xs text-[#A6A6A0] transition hover:text-white"
+          class="inline-flex cursor-pointer items-center gap-2 bg-transparent p-0 text-xs text-lookeo-gray transition hover:text-lookeo-white"
           (click)="logoutModal.showModal()"
         >
           <span aria-hidden="true">⎋</span>

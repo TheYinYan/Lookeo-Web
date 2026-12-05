@@ -1,18 +1,18 @@
 <main class="mx-auto w-full max-w-330 px-4 py-8 sm:px-8 lg:py-10">
   <header class="mb-7 flex flex-wrap items-end justify-between gap-5">
     <div>
-      <p class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-[#D4AF37]">
+      <p class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-lookeo-gold">
         TU COLECCIÓN, A TU MANERA
       </p>
-      <h1 class="text-4xl font-normal text-white sm:text-5xl">Mi Ropero</h1>
-      <p class="mt-2 text-xs text-[#A6A6A0]">
+      <h1 class="text-4xl font-normal text-lookeo-white sm:text-5xl">Mi Ropero</h1>
+      <p class="mt-2 text-xs text-lookeo-gray">
         Todo lo que tienes. Todas las posibilidades que aún no has probado.
       </p>
     </div>
 
     <a
       routerLink="/wardrobe/new"
-      class="btn mb-1 border-0 bg-[#D4AF37] text-black"
+      class="btn mb-1 border-0 bg-lookeo-gold text-lookeo-black"
     >
       + Añadir prenda
     </a>
@@ -23,7 +23,7 @@
     <input
       id="wardrobe-search"
       type="text"
-      class="input h-11 w-full rounded-xl border-0 bg-[#2C2C2C] text-white"
+      class="input h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
       placeholder="Buscar una prenda..."
       [(ngModel)]="search"
     />
@@ -33,7 +33,7 @@
         <label for="filter-category" class="sr-only">Categoría</label>
         <select
           id="filter-category"
-          class="select w-full rounded-xl border-0 bg-[#2C2C2C] text-white"
+          class="select w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
           [(ngModel)]="filterCategory"
           (ngModelChange)="onFilterCategoryChange()"
         >
@@ -48,7 +48,7 @@
         <label for="filter-type" class="sr-only">Tipo</label>
         <select
           id="filter-type"
-          class="select w-full rounded-xl border-0 bg-[#2C2C2C] text-white"
+          class="select w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
           [(ngModel)]="filterType"
           [disabled]="!filterCategory"
         >
@@ -63,7 +63,7 @@
         <label for="filter-color" class="sr-only">Color</label>
         <select
           id="filter-color"
-          class="select w-full rounded-xl border-0 bg-[#2C2C2C] text-white"
+          class="select w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
           [(ngModel)]="filterColor"
         >
           <option value="">Color: todos</option>
@@ -77,7 +77,7 @@
         <label for="filter-season" class="sr-only">Temporada</label>
         <select
           id="filter-season"
-          class="select w-full rounded-xl border-0 bg-[#2C2C2C] text-white"
+          class="select w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
           [(ngModel)]="filterSeason"
         >
           <option value="">Temporada: todas</option>
@@ -91,7 +91,7 @@
         <label for="filter-style" class="sr-only">Estilo</label>
         <select
           id="filter-style"
-          class="select w-full rounded-xl border-0 bg-[#2C2C2C] text-white"
+          class="select w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
           [(ngModel)]="filterStyle"
         >
           <option value="">Estilo: todos</option>
@@ -109,7 +109,7 @@
         type="button"
         class="mr-3 cursor-pointer border-0 bg-transparent p-0"
         [class.bold-gold]="selectedCategoryId === tab.id"
-        [class.text-[#A6A6A0]]="selectedCategoryId !== tab.id"
+        [class.text-lookeo-gray]="selectedCategoryId !== tab.id"
         (click)="selectedCategoryId = tab.id"
       >
         {{ tab.label }} ({{ getCategoryCount(tab.id) }})
@@ -119,7 +119,7 @@
 
   <div class="items">
     @if (isLoading) {
-      <p class="text-[#A6A6A0]">Cargando prendas...</p>
+      <p class="text-lookeo-gray">Cargando prendas...</p>
     } @else {
       @for (item of filteredItems; track item.id) {
         <div class="cardPrenda">
@@ -167,7 +167,7 @@
           </div>
         </div>
       } @empty {
-        <p class="text-[#A6A6A0]">
+        <p class="text-lookeo-gray">
           No tienes prendas guardadas con esos filtros.
         </p>
       }

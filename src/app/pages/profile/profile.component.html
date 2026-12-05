@@ -290,8 +290,12 @@
 </main>
 
 <dialog #logoutModal class="modal">
-  <div class="confirm-logout">
-    <div class="logout-icon">
+  <div
+    class="modal-box max-w-[400px] bg-lookeo-surface text-center shadow-2xl"
+  >
+    <div
+      class="mx-auto mb-3.5 grid size-11 place-items-center rounded-full border border-lookeo-white/10 bg-lookeo-surface-hover text-lookeo-gold"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="22"
@@ -302,6 +306,7 @@
         stroke-width="1.8"
         stroke-linecap="round"
         stroke-linejoin="round"
+        aria-hidden="true"
       >
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
         <polyline points="16 17 21 12 16 7" />
@@ -309,12 +314,28 @@
       </svg>
     </div>
 
-    <h2>¿Seguro que quieres cerrar sesión?</h2>
-    <p>Tu armario y tus conjuntos seguirán aquí cuando vuelvas.</p>
+    <h2 class="font-display text-xl font-normal text-lookeo-white">
+      ¿Seguro que quieres cerrar sesión?
+    </h2>
+    <p class="mt-2 mb-5 text-sm leading-snug text-lookeo-gray">
+      Tu armario y tus conjuntos seguirán aquí cuando vuelvas.
+    </p>
 
-    <form method="dialog" class="modal-actions">
-      <button class="btn-cancel">Cancelar</button>
-      <button class="btn-confirm" (click)="logout()">Cerrar sesión</button>
+    <form method="dialog" class="modal-action mt-0 flex w-full flex-col gap-2.5">
+      <button
+        class="btn w-full border border-lookeo-white/20 bg-transparent font-medium text-lookeo-white hover:bg-lookeo-white/5"
+      >
+        Cancelar
+      </button>
+      <button
+        class="btn w-full border-0 bg-lookeo-gold font-semibold text-lookeo-black hover:brightness-110"
+        (click)="logout()"
+      >
+        Cerrar sesión
+      </button>
     </form>
   </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
 </dialog>

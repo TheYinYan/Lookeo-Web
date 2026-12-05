@@ -1,37 +1,60 @@
-<div class="register-layout">
-  <section class="visual-panel">
-    <img src="assets/logo.svg" alt="Logo Lookeo" />
-
-    <div class="visual-content">
-      <span class="slogan-box">EL ESTILO EMPIEZA CONTIGO</span>
-      <h2>Más posibilidades.<br />Más tú.</h2>
-      <p>
+<div
+  class="mx-auto grid w-[min(calc(100%-2.5rem),1200px)] grid-cols-1 items-center gap-8 py-10 lg:w-[min(calc(100%-5rem),1200px)] lg:grid-cols-2 lg:gap-20"
+>
+  <section
+    class="relative flex h-80 flex-col items-center overflow-hidden rounded-xl lg:h-[650px]"
+  >
+    <img
+      src="assets/logo.svg"
+      alt="Logo Lookeo"
+      class="size-[min(100%,380px)] max-h-[380px] max-w-[380px]"
+    />
+    <div class="mt-8 flex flex-col lg:mt-16">
+      <span class="text-[0.7rem] text-lookeo-gold">EL ESTILO EMPIEZA CONTIGO</span>
+      <h2 class="font-display my-4 text-4xl font-normal text-lookeo-white">
+        Más posibilidades.<br />Más tú.
+      </h2>
+      <p class="text-[13px] text-lookeo-gray">
         Redescubre tu ropero, encuentra nuevas combinaciones y guarda lo que va
         contigo.
       </p>
     </div>
   </section>
 
-  <section class="container">
-    <section class="title">
-      <p class="top-text">BIENVENIDO A LOOKEO</p>
-      <h1 class="titulo">Tu estilo empieza aquí.</h1>
-      <p class="bottom-text">
+  <section class="w-full">
+    <header class="mb-5 flex flex-col items-start text-left">
+      <p class="text-sm text-lookeo-gold">BIENVENIDO A LOOKEO</p>
+      <h1
+        class="font-display my-0 block py-4 text-4xl font-normal tracking-wide text-lookeo-white"
+      >
+        Tu estilo empieza aquí.
+      </h1>
+      <p class="mb-5 text-sm text-lookeo-gray">
         Crea tu cuenta y haz de tu ropero un lugar de posibilidades.
       </p>
-    </section>
+    </header>
 
-    <form #registerForm="ngForm" (ngSubmit)="onRegister()">
-      <div class="name-form">
-        <label for="nameId">Nombre de usuario: </label>
-        <div class="input-wrapper">
-          <span class="icono"
-            ><img src="assets/icons/user.ico" alt="Usuario"
-          /></span>
+    <form class="mt-5 w-full" #registerForm="ngForm" (ngSubmit)="onRegister()">
+      <div class="mb-4">
+        <label
+          for="nameId"
+          class="mb-2 block text-xs font-normal text-lookeo-white"
+        >
+          Nombre de usuario:
+        </label>
+        <div class="relative">
+          <span
+            class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2"
+          >
+            <img
+              src="assets/icons/user.ico"
+              alt=""
+              class="size-5 opacity-60"
+            />
+          </span>
           <input
-            [class.invalid-control]="
-              name.invalid && (name.dirty || name.touched)
-            "
+            class="input h-11 w-full rounded-lg border border-lookeo-gray bg-lookeo-dark-gray pl-10 text-sm text-lookeo-white placeholder:text-xs placeholder:text-lookeo-gray focus:border-lookeo-gold focus:outline-none"
+            [class.input-error]="name.invalid && (name.dirty || name.touched)"
             id="nameId"
             type="text"
             placeholder="¿Cómo te llamas?"
@@ -45,24 +68,38 @@
         </div>
         @if (name.invalid && (name.dirty || name.touched)) {
           @if (name.errors?.["required"]) {
-            <p class="alerta">El nombre es obligatorio.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              El nombre es obligatorio.
+            </p>
           }
           @if (name.errors?.["minlength"]) {
-            <p class="alerta">El nombre debe tener al menos 3 caracteres.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              El nombre debe tener al menos 3 caracteres.
+            </p>
           }
         }
       </div>
 
-      <div class="email-form">
-        <label for="emailId">Correo Electrónico: </label>
-        <div class="input-wrapper">
-          <span class="icono"
-            ><img src="assets/icons/email.ico" alt="Correo"
-          /></span>
+      <div class="mb-4">
+        <label
+          for="emailId"
+          class="mb-2 block text-xs font-normal text-lookeo-white"
+        >
+          Correo Electrónico:
+        </label>
+        <div class="relative">
+          <span
+            class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2"
+          >
+            <img
+              src="assets/icons/email.ico"
+              alt=""
+              class="size-5 opacity-60"
+            />
+          </span>
           <input
-            [class.invalid-control]="
-              email.invalid && (email.dirty || email.touched)
-            "
+            class="input h-11 w-full rounded-lg border border-lookeo-gray bg-lookeo-dark-gray pl-10 text-sm text-lookeo-white placeholder:text-xs placeholder:text-lookeo-gray focus:border-lookeo-gold focus:outline-none"
+            [class.input-error]="email.invalid && (email.dirty || email.touched)"
             id="emailId"
             type="email"
             placeholder="tu@correo.com"
@@ -73,25 +110,40 @@
             #email="ngModel"
           />
         </div>
-
         @if (email.invalid && (email.dirty || email.touched)) {
           @if (email.errors?.["required"]) {
-            <p class="alerta">El correo es obligatorio.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              El correo es obligatorio.
+            </p>
           }
           @if (email.errors?.["email"]) {
-            <p class="alerta">Introduce un correo válido.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              Introduce un correo válido.
+            </p>
           }
         }
       </div>
 
-      <div class="password-form">
-        <label for="passwordId">Contraseña: </label>
-        <div class="input-wrapper">
-          <span class="icono"
-            ><img src="assets/icons/lock.ico" alt="Contraseña"
-          /></span>
+      <div class="mb-4">
+        <label
+          for="passwordId"
+          class="mb-2 block text-xs font-normal text-lookeo-white"
+        >
+          Contraseña:
+        </label>
+        <div class="relative">
+          <span
+            class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2"
+          >
+            <img
+              src="assets/icons/lock.ico"
+              alt=""
+              class="size-5 opacity-60"
+            />
+          </span>
           <input
-            [class.invalid-control]="
+            class="input h-11 w-full rounded-lg border border-lookeo-gray bg-lookeo-dark-gray pr-10 pl-10 text-sm text-lookeo-white placeholder:text-xs placeholder:text-lookeo-gray focus:border-lookeo-gold focus:outline-none"
+            [class.input-error]="
               password.invalid && (password.dirty || password.touched)
             "
             id="passwordId"
@@ -104,41 +156,71 @@
             pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]+$"
             #password="ngModel"
           />
-
-          <span class="eye" (click)="showPassword = !showPassword">
+          <button
+            type="button"
+            class="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-0"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="
+              showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
+            "
+          >
             @if (showPassword) {
-              <img src="assets/icons/ojo-cerrado.ico" alt="Ocultar" />
+              <img
+                src="assets/icons/ojo-cerrado.ico"
+                alt=""
+                class="size-5 opacity-70"
+              />
             } @else {
-              <img src="assets/icons/ojo-abierto.ico" alt="Mostrar" />
+              <img
+                src="assets/icons/ojo-abierto.ico"
+                alt=""
+                class="size-5 opacity-70"
+              />
             }
-          </span>
+          </button>
         </div>
-        <span class="password-requirements">
-          Al menos 8 caracteres, una letra y un número.</span
-        >
-
+        <p class="mt-1 text-[0.7rem] text-lookeo-gray">
+          Al menos 8 caracteres, una letra y un número.
+        </p>
         @if (password.invalid && (password.dirty || password.touched)) {
           @if (password.errors?.["required"]) {
-            <p class="alerta">La contraseña es obligatoria.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              La contraseña es obligatoria.
+            </p>
           }
           @if (password.errors?.["minlength"]) {
-            <p class="alerta">Debe tener al menos 8 caracteres.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              Debe tener al menos 8 caracteres.
+            </p>
           }
           @if (password.errors?.["pattern"]) {
-            <p class="alerta">Debe contener al menos una letra y un número.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              Debe contener al menos una letra y un número.
+            </p>
           }
         }
       </div>
 
-      <div class="password-form">
-        <label for="confirmPasswordId">Confirmar contraseña: </label>
-
-        <div class="input-wrapper">
-          <span class="icono"
-            ><img src="assets/icons/lock.ico" alt="Confirmar contraseña"
-          /></span>
+      <div class="mb-4">
+        <label
+          for="confirmPasswordId"
+          class="mb-2 block text-xs font-normal text-lookeo-white"
+        >
+          Confirmar contraseña:
+        </label>
+        <div class="relative">
+          <span
+            class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2"
+          >
+            <img
+              src="assets/icons/lock.ico"
+              alt=""
+              class="size-5 opacity-60"
+            />
+          </span>
           <input
-            [class.invalid-control]="
+            class="input h-11 w-full rounded-lg border border-lookeo-gray bg-lookeo-dark-gray pr-10 pl-10 text-sm text-lookeo-white placeholder:text-xs placeholder:text-lookeo-gray focus:border-lookeo-gold focus:outline-none"
+            [class.input-error]="
               confirmPasswordInput.invalid &&
               (confirmPasswordInput.dirty || confirmPasswordInput.touched)
             "
@@ -150,55 +232,78 @@
             required
             #confirmPasswordInput="ngModel"
           />
-
-          <span
-            class="eye"
+          <button
+            type="button"
+            class="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-0"
             (click)="showConfirmPassword = !showConfirmPassword"
+            [attr.aria-label]="
+              showConfirmPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
+            "
           >
             @if (showConfirmPassword) {
-              <img src="assets/icons/ojo-cerrado.ico" alt="Ocultar" />
+              <img
+                src="assets/icons/ojo-cerrado.ico"
+                alt=""
+                class="size-5 opacity-70"
+              />
             } @else {
-              <img src="assets/icons/ojo-abierto.ico" alt="Mostrar" />
+              <img
+                src="assets/icons/ojo-abierto.ico"
+                alt=""
+                class="size-5 opacity-70"
+              />
             }
-          </span>
+          </button>
         </div>
-
         @if (
           confirmPasswordInput.invalid &&
           (confirmPasswordInput.dirty || confirmPasswordInput.touched)
         ) {
           @if (confirmPasswordInput.errors?.["required"]) {
-            <p class="alerta">Debes confirmar la contraseña.</p>
+            <p class="mt-1 text-[0.7rem] font-medium text-error">
+              Debes confirmar la contraseña.
+            </p>
           }
         }
-
         @if (confirmPassword.length > 0 && user.password !== confirmPassword) {
-          <p class="alerta">Las contraseñas no coinciden.</p>
+          <p class="mt-1 text-[0.7rem] font-medium text-error">
+            Las contraseñas no coinciden.
+          </p>
         }
       </div>
 
-      <div class="terms-wrapper">
-        <label class="checkbox-label">
+      <div class="mt-4 mb-5">
+        <label
+          class="flex cursor-pointer items-start gap-2.5 text-[13px] text-lookeo-gray"
+        >
           <input
             type="checkbox"
+            class="checkbox checkbox-sm mt-0.5 border-lookeo-gray checked:border-lookeo-gold checked:bg-lookeo-gold"
             name="terms"
             [(ngModel)]="termsAccepted"
             required
           />
-          <span class="custom-checkbox"></span>
-          <span class="terms-text">
-            Acepto los <a href="#">términos y condiciones</a> y la
-            <a href="#">Política de privacidad.</a>
+          <span class="text-[0.7rem] leading-snug">
+            Acepto los
+            <a href="#" class="text-lookeo-gold hover:brightness-125"
+              >términos y condiciones</a
+            >
+            y la
+            <a href="#" class="text-lookeo-gold hover:brightness-125"
+              >Política de privacidad.</a
+            >
           </span>
         </label>
       </div>
 
-      @if (this.IsError) {
-        <span class="alerta">{{ this.errorMessage }}</span>
+      @if (IsError) {
+        <p class="mb-2 text-[0.7rem] font-medium text-error">
+          {{ errorMessage }}
+        </p>
       }
 
       <button
-        class="btn"
+        class="btn mt-1 w-full border-0 bg-lookeo-gold text-[15px] font-semibold text-lookeo-black hover:brightness-110 disabled:bg-[#333] disabled:text-lookeo-dark-gray"
         type="submit"
         [disabled]="
           registerForm.invalid ||
@@ -209,10 +314,14 @@
         Crear cuenta ->
       </button>
 
-      <div class="login-link">
+      <p class="mt-6 text-center text-[13px] text-lookeo-gray">
         ¿Ya tienes cuenta?
-        <a routerLink="/login" style="cursor: pointer">Inicia sesión</a>
-      </div>
+        <a
+          routerLink="/login"
+          class="font-bold text-lookeo-gold hover:brightness-125"
+          >Inicia sesión</a
+        >
+      </p>
     </form>
   </section>
 </div>

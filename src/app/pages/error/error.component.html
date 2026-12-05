@@ -1,16 +1,36 @@
-<div class="error-container">
-  <div class="error-content">
-    <span class="error-code">404</span>
-    <h1 class="error-title">Ups... algo salió mal.</h1>
-    <p class="error-message">
-      La página o el recurso que buscas no existe o fue movido.
-      <br />
-      Revisa la dirección o vuelve al inicio.
-    </p>
+<div
+  class="flex w-full max-w-[600px] flex-col items-center justify-center px-5 py-10 text-center"
+>
+  <span
+    class="animate-float font-sans text-[clamp(6rem,20vw,10rem)] leading-none font-extrabold tracking-[-4px] text-lookeo-gold [text-shadow:0_0_30px_rgba(212,175,55,0.25)]"
+  >
+    404
+  </span>
+  <h1
+    class="mt-4 font-sans text-xl font-bold text-lookeo-white sm:text-[1.6rem]"
+  >
+    Ups... algo salió mal.
+  </h1>
+  <p
+    class="mt-2 max-w-[420px] text-sm leading-relaxed text-lookeo-gray sm:text-[0.95rem]"
+  >
+    La página o el recurso que buscas no existe o fue movido.
+    <br />
+    Revisa la dirección o vuelve al inicio.
+  </p>
 
-    <div class="error-actions">
-      <a routerLink="/home" class="btn btn-primary">Volver al inicio</a>
-      <a routerLink="/login" class="btn btn-secondary">Iniciar sesión</a>
-    </div>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a
+      routerLink="/home"
+      class="btn border-0 bg-lookeo-gold px-6 font-semibold text-lookeo-black hover:-translate-y-0.5 hover:brightness-110 max-sm:w-full"
+    >
+      Volver al inicio
+    </a>
+    <a
+      routerLink="/login"
+      class="btn border border-lookeo-gray bg-transparent px-6 font-semibold text-lookeo-white hover:-translate-y-0.5 hover:border-lookeo-gold hover:bg-transparent hover:text-lookeo-gold max-sm:w-full"
+    >
+      Iniciar sesión
+    </a>
   </div>
 </div>

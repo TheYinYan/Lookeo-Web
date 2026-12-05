@@ -4,7 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-probador',
   imports: [],
   templateUrl: './probador.component.html',
-  styleUrl: './probador.component.css'
 })
 export class ProbadorComponent {
 

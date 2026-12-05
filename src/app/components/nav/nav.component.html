@@ -1,9 +1,154 @@
-<nav>
-  <a routerLinkActive="activo" routerLink="/home">Home</a>
-  <a routerLinkActive="activo" routerLink="/wardrobe">Ropero</a>
-  <a routerLinkActive="activo" routerLink="/favoritos">Favoritos</a>
-  <a routerLinkActive="activo" routerLink="/probador">Probador</a>
-  <a routerLinkActive="activo" routerLink="/outfits">Mis Outfits</a>
-  <a routerLinkActive="activo" routerLink="/profile">Profile</a>
-</nav>
-<hr />
+<ul
+  class="menu menu-horizontal mx-auto flex w-full max-w-330 flex-wrap justify-center gap-x-6 gap-y-3 px-4 pt-8 pb-1 text-sm sm:gap-x-10"
+>
+  <li>
+    <a
+      routerLink="/home"
+      routerLinkActive="!text-lookeo-gold !border-lookeo-gold"
+      class="rounded-none border-b-2 border-transparent px-2 text-lookeo-gray transition hover:bg-transparent hover:text-lookeo-gold sm:px-3"
+    >
+      <!-- Sol / conjunto del día -->
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+        />
+      </svg>
+      Conjunto
+    </a>
+  </li>
+
+  <li>
+    <a
+      routerLink="/favoritos"
+      routerLinkActive="!text-lookeo-gold !border-lookeo-gold"
+      class="rounded-none border-b-2 border-transparent px-2 text-lookeo-gray transition hover:bg-transparent hover:text-lookeo-gold sm:px-3"
+    >
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M20.8 5.6a4.6 4.6 0 0 0-6.5 0L12 7.9l-2.3-2.3a4.6 4.6 0 0 0-6.5 6.5l2.3 2.3L12 21l6.5-6.6 2.3-2.3a4.6 4.6 0 0 0 0-6.5z"
+        />
+      </svg>
+      Favoritos
+    </a>
+  </li>
+
+  <li>
+    <a
+      routerLink="/wardrobe"
+      routerLinkActive="!text-lookeo-gold !border-lookeo-gold"
+      class="rounded-none border-b-2 border-transparent px-2 text-lookeo-gray transition hover:bg-transparent hover:text-lookeo-gold sm:px-3"
+    >
+      <!-- Camiseta -->
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M8 4 6 7H3l2 3v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9l2-3h-3l-2-3"
+        />
+        <path d="M8 4c.8 1.2 2 2 4 2s3.2-.8 4-2" />
+      </svg>
+      Ropero
+    </a>
+  </li>
+
+  <li>
+    <a
+      routerLink="/probador"
+      routerLinkActive="!text-lookeo-gold !border-lookeo-gold"
+      class="rounded-none border-b-2 border-transparent px-2 text-lookeo-gray transition hover:bg-transparent hover:text-lookeo-gold sm:px-3"
+    >
+      <!-- Silueta / probarse -->
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="5" r="2.5" />
+        <path d="M8 10h8l-1.5 4H9.5L8 10z" />
+        <path d="M9.5 14 8 21M14.5 14 16 21" />
+        <path d="M7 11.5 4.5 9M17 11.5 19.5 9" />
+      </svg>
+      Probador
+    </a>
+  </li>
+
+  <li>
+    <a
+      routerLink="/outfits"
+      routerLinkActive="!text-lookeo-gold !border-lookeo-gold"
+      class="rounded-none border-b-2 border-transparent px-2 text-lookeo-gray transition hover:bg-transparent hover:text-lookeo-gold sm:px-3"
+    >
+      <!-- Galería de looks -->
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="7" height="9" rx="1.2" />
+        <rect x="14" y="3" width="7" height="9" rx="1.2" />
+        <rect x="3" y="14" width="7" height="7" rx="1.2" />
+        <rect x="14" y="14" width="7" height="7" rx="1.2" />
+      </svg>
+      Mis Outfits
+    </a>
+  </li>
+
+  <li>
+    <a
+      routerLink="/profile"
+      routerLinkActive="!text-lookeo-gold !border-lookeo-gold"
+      class="rounded-none border-b-2 border-transparent px-2 text-lookeo-gray transition hover:bg-transparent hover:text-lookeo-gold sm:px-3"
+    >
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 19.5c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" />
+      </svg>
+      Perfil
+    </a>
+  </li>
+</ul>
+<hr class="border-lookeo-dark-gray" />

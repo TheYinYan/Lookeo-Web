@@ -8,6 +8,9 @@
   --lookeo-gray: #A6A6A0;
   --lookeo-dark-gray: #2C2C2C;
   --lookeo-white: #FFFFFF;
+  --lookeo-surface: #191914;
+  --lookeo-surface-hover: #1f1f19;
+  --lookeo-muted: #77776F;
 }
 
 @theme inline {
@@ -16,6 +19,11 @@
   --color-lookeo-gray: var(--lookeo-gray);
   --color-lookeo-dark-gray: var(--lookeo-dark-gray);
   --color-lookeo-white: var(--lookeo-white);
+  --color-lookeo-surface: var(--lookeo-surface);
+  --color-lookeo-surface-hover: var(--lookeo-surface-hover);
+  --color-lookeo-muted: var(--lookeo-muted);
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
 }
 
 @font-face {
@@ -55,9 +63,15 @@
 }
 
 app-root {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background-color: var(--lookeo-black);
+}
+
+app-footer {
+  display: block;
+  margin-top: auto;
 }
 
 html,
@@ -77,9 +91,3 @@ select {
   font: inherit;
 }
 
-h1,
-h2,
-h3,
-.titulo {
-  font-family: "Playfair Display", serif;
-}

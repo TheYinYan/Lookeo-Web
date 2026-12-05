@@ -1,9 +1,10 @@
+import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ItemsService } from '../../services/items.service';
 import { Item } from '../../models/items';
-import { Router, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import {
   ITEM_CATEGORIES,
   ITEM_COLORS,
@@ -16,9 +17,8 @@ import {
 
 @Component({
   selector: 'app-wardrobe',
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, NgClass],
   templateUrl: './wardrobe.component.html',
-  styleUrl: './wardrobe.component.css',
 })
 export class WardrobeComponent {
   constructor(

@@ -2,23 +2,27 @@
   <header class="mb-7 flex flex-wrap items-end justify-between gap-5">
     <div>
       <p
-        class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-[#D4AF37]"
+        class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-lookeo-gold"
       >
         TU SELECCIÓN PERSONAL
       </p>
-      <h1 class="text-4xl font-normal text-white sm:text-5xl">Favoritos</h1>
-      <p class="mt-2 text-xs text-[#A6A6A0]">
+      <h1
+        class="font-display text-4xl font-normal tracking-wide text-lookeo-white sm:text-5xl"
+      >
+        Favoritos
+      </h1>
+      <p class="mt-2 text-xs text-lookeo-gray">
         Tus prendas y looks preferidos, a mano.
       </p>
     </div>
 
     <div class="flex items-center gap-3 pb-1 text-xs">
-      <span class="text-2xl leading-none text-[#D4AF37]" aria-hidden="true"
+      <span class="text-2xl leading-none text-lookeo-gold" aria-hidden="true"
         >♡</span
       >
       <div>
-        <p class="text-white">{{ favoriteItems.length }} favoritos</p>
-        <p class="mt-1 text-[10px] text-[#A6A6A0]">prendas y looks</p>
+        <p class="text-lookeo-white">{{ favoriteItems.length }} favoritos</p>
+        <p class="mt-1 text-[10px] text-lookeo-gray">prendas y looks</p>
       </div>
     </div>
   </header>
@@ -27,21 +31,21 @@
     <label class="relative block flex-1">
       <span class="sr-only">Buscar en tus favoritos</span>
       <span
-        class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#A6A6A0]"
+        class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-3xl text-lookeo-gray"
         aria-hidden="true"
         >⌕</span
       >
       <input
         type="search"
         placeholder="Buscar en tus favoritos..."
-        class="h-11 w-full rounded-xl border border-white/5 bg-white/6 pl-10 pr-4 text-xs text-white outline-none placeholder:text-[#A6A6A0] focus:border-[#D4AF37]/60"
-      />
+        class="input h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray pl-10 text-xs text-lookeo-white"
+    />
     </label>
 
     <label>
       <span class="sr-only">Ordenar favoritos</span>
       <select
-        class="h-12 w-full rounded-xl border border-white/5 bg-[#191914] px-4 text-xs text-white outline-none focus:border-[#D4AF37]/60 sm:w-56"
+        class="select h-12 w-full rounded-xl border-0 bg-lookeo-surface text-xs text-lookeo-white sm:w-56"
       >
         <option>Más recientes primero</option>
         <option>Más antiguos primero</option>
@@ -54,24 +58,24 @@
   >
     <section aria-labelledby="prendas-title">
       <div class="mb-4 flex items-center justify-between">
-        <h2 id="prendas-title" class="text-sm font-medium text-white">
+        <h2 id="prendas-title" class="text-sm font-medium text-lookeo-white">
           Prendas favoritas
         </h2>
-        <span class="text-[10px] text-[#D4AF37]">
+        <span class="text-[10px] text-lookeo-gold">
           {{ favoriteItems.length }} prendas
         </span>
       </div>
 
       @if (isLoading) {
-        <p class="rounded-xl bg-white/4 p-5 text-xs text-[#A6A6A0]">
+        <p class="rounded-xl bg-lookeo-white/4 p-5 text-xs text-lookeo-gray">
           Cargando favoritos...
         </p>
       } @else {
         <div class="grid grid-cols-2 gap-3">
           @for (item of favoriteItems; track item.id) {
-            <article class="overflow-hidden rounded-xl bg-[#191914]">
+            <article class="overflow-hidden rounded-xl bg-lookeo-surface">
               <div
-                class="group relative aspect-4/5 overflow-hidden bg-[#2C2C2C]"
+                class="group relative aspect-4/5 overflow-hidden bg-lookeo-dark-gray"
               >
                 <a
                   [routerLink]="['/wardrobe/item', item.id]"
@@ -86,7 +90,7 @@
 
                 <button
                   type="button"
-                  class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-[#D4AF37] text-lg leading-none text-black shadow"
+                  class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
                   [attr.aria-label]="'Quitar ' + item.type + ' de favoritos'"
                   (click)="toggleFavorite(item)"
                 >
@@ -95,12 +99,12 @@
               </div>
 
               <div class="p-3">
-                <h3 class="truncate text-sm text-white">{{ item.type }}</h3>
-                <p class="mt-1 truncate text-[10px] text-[#A6A6A0]">
+                <h3 class="truncate text-sm text-lookeo-white">{{ item.type }}</h3>
+                <p class="mt-1 truncate text-[10px] text-lookeo-gray">
                   {{ item.category }} · {{ item.color[0] }}
                 </p>
                 <p
-                  class="mt-3 border-t border-white/5 pt-2 text-[9px] text-[#77776F]"
+                  class="mt-3 border-t border-lookeo-white/5 pt-2 text-[9px] text-lookeo-muted"
                 >
                   Guardado en tu ropero
                 </p>
@@ -108,7 +112,7 @@
             </article>
           } @empty {
             <p
-              class="col-span-2 rounded-xl bg-white/4p-5 text-xs text-[#A6A6A0]"
+              class="col-span-2 rounded-xl bg-lookeo-white/4p-5 text-xs text-lookeo-gray"
             >
               Aún no tienes prendas favoritas.
             </p>
@@ -117,13 +121,13 @@
       }
 
       <div class="mt-5 flex items-center justify-between gap-3 text-[10px]">
-        <span class="text-[#A6A6A0]">
+        <span class="text-lookeo-gray">
           {{ favoriteItems.length }} favoritos de tus {{ items.length }} prendas
         </span>
 
         <a
           routerLink="/wardrobe"
-          class="inline-flex items-center gap-2 text-[#D4AF37] transition hover:text-[#E6C85A]"
+          class="inline-flex items-center gap-2 text-lookeo-gold transition hover:brightness-125"
         >
           Ver mi ropero
           <span aria-hidden="true">→</span>
@@ -131,12 +135,12 @@
       </div>
 
       <aside
-        class="mt-5 rounded-xl border border-white/5 bg-white/6 p-4 sm:p-5"
+        class="mt-5 rounded-xl border border-lookeo-white/5 bg-lookeo-white/6 p-4 sm:p-5"
       >
-        <h3 class="font-serif text-base text-white sm:text-lg">
+        <h3 class="font-serif text-base text-lookeo-white sm:text-lg">
           Lo que te gusta, más cerca.
         </h3>
-        <p class="mt-2 max-w-xl text-[10px] leading-relaxed text-[#A6A6A0]">
+        <p class="mt-2 max-w-xl text-[10px] leading-relaxed text-lookeo-gray">
           Marca el corazón de una prenda o un outfit para tenerlo siempre en
           esta selección.
         </p>
@@ -145,74 +149,91 @@
 
     <section aria-labelledby="outfits-title">
       <div class="mb-4 flex items-center justify-between">
-        <h2 id="outfits-title" class="text-sm font-medium text-white">
+        <h2 id="outfits-title" class="text-sm font-medium text-lookeo-white">
           Outfits favoritos
         </h2>
-        <span class="text-[10px] text-[#D4AF37]">2 outfits</span>
+        <span class="text-[10px] text-lookeo-gold">2 outfits</span>
       </div>
 
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <article class="overflow-hidden rounded-xl bg-[#191914]">
-          <div class="relative aspect-4/5 overflow-hidden bg-[#2C2C2C]">
-            <img
-              src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85"
-              alt="Ejemplo de outfit elegante"
-              class="h-full w-full object-cover"
-            />
+      <div class="grid grid-cols-2 gap-3">
+        <article
+          class="overflow-hidden rounded-xl bg-lookeo-surface ring-1 ring-lookeo-white/5"
+        >
+          <div
+            class="group relative aspect-4/5 overflow-hidden bg-lookeo-dark-gray"
+          >
+            <div class="block h-full w-full">
+              <img
+                src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85"
+                alt="Ejemplo de outfit elegante"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
+              />
+            </div>
             <button
               type="button"
-              class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-[#D4AF37] text-lg leading-none text-black shadow"
+              class="absolute top-2 right-2 z-10 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
               aria-label="Quitar outfit de favoritos"
             >
               ♥
             </button>
           </div>
           <div class="p-3">
-            <p class="text-[9px] font-medium tracking-widest text-[#D4AF37]">
-              ELEGANTE
-            </p>
-            <h3 class="mt-1 text-base text-white">Elegancia diaria</h3>
-            <p class="mt-1 text-[10px] text-[#A6A6A0]">
-              Camisa Oxford · Pantalón beige
+            <h3 class="truncate text-sm text-lookeo-white">Elegancia diaria</h3>
+            <p class="mt-1 truncate text-[10px] text-lookeo-gray">
+              Elegante · Camisa Oxford · Pantalón beige
             </p>
             <p
-              class="mt-3 border-t border-white/5 pt-2 text-[9px] text-[#77776F]"
+              class="mt-3 border-t border-lookeo-white/5 pt-2 text-[9px] text-lookeo-muted"
             >
               Guardado en tus outfits
             </p>
           </div>
         </article>
 
-        <article class="overflow-hidden rounded-xl bg-[#191914]">
-          <div class="relative aspect-4/5 overflow-hidden bg-[#2C2C2C]">
-            <img
-              src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85"
-              alt="Ejemplo de outfit casual"
-              class="h-full w-full object-cover"
-            />
+        <article
+          class="overflow-hidden rounded-xl bg-lookeo-surface ring-1 ring-lookeo-white/5"
+        >
+          <div
+            class="group relative aspect-4/5 overflow-hidden bg-lookeo-dark-gray"
+          >
+            <div class="block h-full w-full">
+              <img
+                src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85"
+                alt="Ejemplo de outfit casual"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
+              />
+            </div>
             <button
               type="button"
-              class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-[#D4AF37] text-lg leading-none text-black shadow"
+              class="absolute top-2 right-2 z-10 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
               aria-label="Quitar outfit de favoritos"
             >
               ♥
             </button>
           </div>
           <div class="p-3">
-            <p class="text-[9px] font-medium tracking-widest text-[#D4AF37]">
-              CASUAL
-            </p>
-            <h3 class="mt-1 text-base text-white">Oficina sin esfuerzo</h3>
-            <p class="mt-1 text-[10px] text-[#A6A6A0]">
-              Blazer clásico · Pantalón beige
+            <h3 class="truncate text-sm text-lookeo-white">Oficina sin esfuerzo</h3>
+            <p class="mt-1 truncate text-[10px] text-lookeo-gray">
+              Casual · Blazer clásico · Pantalón beige
             </p>
             <p
-              class="mt-3 border-t border-white/5 pt-2 text-[9px] text-[#77776F]"
+              class="mt-3 border-t border-lookeo-white/5 pt-2 text-[9px] text-lookeo-muted"
             >
               Guardado en tus outfits
             </p>
           </div>
         </article>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between gap-3 text-[10px]">
+        <span class="text-lookeo-gray">2 outfits guardados en favoritos</span>
+        <a
+          routerLink="/outfits"
+          class="inline-flex items-center gap-2 text-lookeo-gold transition hover:brightness-125"
+        >
+          Ver mis outfits
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   </div>

@@ -9,7 +9,6 @@ import { AuthService } from '../../services/auth.service';
   selector: 'app-home',
   imports: [DatePipe],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css',
 })
 export class HomeComponent {
   constructor(private readonly authService: AuthService) { }

@@ -8,7 +8,6 @@ import { ProfileService } from '../../services/profile.service';
   selector: 'app-profile',
   imports: [RouterLink],
   templateUrl: './profile.component.html',
-  styleUrl: './profile.component.css',
 })
 export class ProfileComponent implements OnInit {
   private readonly authService = inject(AuthService);

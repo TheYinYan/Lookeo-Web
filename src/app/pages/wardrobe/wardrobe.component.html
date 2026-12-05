@@ -107,12 +107,15 @@
     </div>
   </div>
 
-  <div class="filtros">
+  <div
+    class="mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-lookeo-dark-gray pb-2.5"
+  >
     @for (tab of categoryTabs; track tab.id) {
       <button
         type="button"
-        class="mr-3 cursor-pointer border-0 bg-transparent p-0"
-        [class.bold-gold]="selectedCategoryId === tab.id"
+        class="cursor-pointer border-0 bg-transparent p-0 text-[0.95rem] transition"
+        [class.text-lookeo-gold]="selectedCategoryId === tab.id"
+        [class.font-semibold]="selectedCategoryId === tab.id"
         [class.text-lookeo-gray]="selectedCategoryId !== tab.id"
         (click)="selectedCategoryId = tab.id"
       >
@@ -121,39 +124,71 @@
     }
   </div>
 
-  <div class="items">
-    @if (isLoading) {
-      <p class="text-lookeo-gray">Cargando prendas...</p>
-    } @else {
+  @if (isLoading) {
+    <p class="rounded-xl bg-lookeo-white/4 p-5 text-xs text-lookeo-gray">
+      Cargando prendas...
+    </p>
+  } @else {
+    <div class="grid grid-cols-2 gap-3 pb-4 md:grid-cols-3 lg:grid-cols-4">
       @for (item of filteredItems; track item.id) {
-        <div class="cardPrenda">
-          <div class="img">
-            <button
-              type="button"
-              class="h-full w-full border-0 bg-transparent p-0"
-              [attr.aria-label]="'Ver ' + item.type"
-              (click)="onClick(item.id)"
+        <article
+          class="overflow-hidden rounded-xl bg-lookeo-surface ring-1 ring-lookeo-white/5"
+        >
+          <div
+            class="group relative aspect-4/5 overflow-hidden bg-lookeo-dark-gray"
+          >
+            <a
+              [routerLink]="['/wardrobe/item', item.id]"
+              class="block h-full w-full"
             >
-              <img [src]="item.imgUrl[0]" alt="" />
-            </button>
+              <img
+                [src]="item.imgUrl[0]"
+                [alt]="item.type"
+                class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
+              />
+            </a>
 
             <button
               type="button"
-              class="menu-btn fav-btn"
-              [class.active]="item.favorite"
-              (click)="toggleFavorite(item); $event.stopPropagation()"
+              class="absolute top-2 left-2 z-10 grid size-8 place-items-center rounded-full text-lg leading-none shadow"
+              [ngClass]="
+                item.favorite
+                  ? 'bg-lookeo-gold text-lookeo-black'
+                  : 'bg-black/70 text-lookeo-white'
+              "
+              (click)="toggleFavorite(item); $event.preventDefault()"
+              [attr.aria-label]="
+                item.favorite ? 'Quitar de favoritos' : 'Añadir a favoritos'
+              "
             >
               {{ item.favorite ? "♥" : "♡" }}
             </button>
 
-            <div class="menu-container">
-              <button type="button" class="menu-btn" (click)="onOption(item.id)">
+            <div class="absolute top-2 right-2 z-10">
+              <button
+                type="button"
+                class="grid size-8 place-items-center rounded-full border-0 bg-black/70 p-0 text-lg leading-none text-lookeo-white shadow"
+                (click)="onOption(item.id); $event.preventDefault()"
+                aria-label="Más opciones"
+              >
                 ...
               </button>
               @if (openMenuId === item.id) {
-                <div class="dropdown-menu">
-                  <button (click)="onClick(item.id)">Editar</button>
-                  <button class="delete-btn" (click)="deleteItem(item.id)">
+                <div
+                  class="absolute top-9 right-0 z-20 flex min-w-[120px] flex-col overflow-hidden rounded-lg bg-lookeo-surface shadow-lg ring-1 ring-lookeo-white/10"
+                >
+                  <button
+                    type="button"
+                    class="cursor-pointer border-0 bg-transparent px-4 py-2.5 text-left text-sm text-lookeo-white transition hover:bg-lookeo-surface-hover"
+                    (click)="onClick(item.id)"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    class="cursor-pointer border-0 bg-transparent px-4 py-2.5 text-left text-sm text-error transition hover:bg-lookeo-surface-hover"
+                    (click)="deleteItem(item.id)"
+                  >
                     Eliminar
                   </button>
                 </div>
@@ -161,20 +196,25 @@
             </div>
           </div>
 
-          <div class="info">
-            <h3>{{ item.notes || item.type }}</h3>
-            <div class="meta">
-              <span
-                >{{ item.category }} · {{ item.type }} · {{ item.color }}</span
-              >
-            </div>
+          <div class="p-3">
+            <h3 class="truncate text-sm text-lookeo-white">{{ item.type }}</h3>
+            <p class="mt-1 truncate text-[10px] text-lookeo-gray">
+              {{ item.category }} · {{ item.color[0] }}
+            </p>
+            <p
+              class="mt-3 border-t border-lookeo-white/5 pt-2 text-[9px] text-lookeo-muted"
+            >
+              {{ item.notes || "Sin notas" }}
+            </p>
           </div>
-        </div>
+        </article>
       } @empty {
-        <p class="text-lookeo-gray">
+        <p
+          class="col-span-2 rounded-xl bg-lookeo-white/4 p-5 text-xs text-lookeo-gray md:col-span-3 lg:col-span-4"
+        >
           No tienes prendas guardadas con esos filtros.
         </p>
       }
-    }
-  </div>
+    </div>
+  }
 </main>

@@ -16,6 +16,8 @@
   --color-lookeo-gray: var(--lookeo-gray);
   --color-lookeo-dark-gray: var(--lookeo-dark-gray);
   --color-lookeo-white: var(--lookeo-white);
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
 }
 
 @font-face {

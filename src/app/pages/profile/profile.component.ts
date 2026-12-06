@@ -3,10 +3,12 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ItemsService } from '../../services/items.service';
 import { ProfileService } from '../../services/profile.service';
+import { FormsModule } from '@angular/forms';
+import { Item } from '../../models/items';
 
 @Component({
   selector: 'app-profile',
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './profile.component.html',
 })
 export class ProfileComponent implements OnInit {
@@ -21,10 +23,15 @@ export class ProfileComponent implements OnInit {
   locationShort = 'Málaga';
   avatarUrl: string | null = null;
   itemsCount = 0;
-  outfitsCount = 6;
+  outfitsCount = 0;
   isLoading = false;
+  isEditing = false;
+  isSaving = false;
+  editName = '';
+  editEmail = '';
   errorMessage = '';
   isUploadingAvatar = false;
+  habitualStyle: 'casual' | 'formal' | 'deportivo' = 'casual';
 
   ngOnInit(): void {
     const session = this.authService.getSession();
@@ -64,13 +71,14 @@ export class ProfileComponent implements OnInit {
   }
 
   private loadItemsCount(): void {
-    // getItems ya filtra por el usuario del token; el id no hace falta
     this.itemsService.getItems().subscribe({
       next: (items) => {
         this.itemsCount = items.length;
+        this.habitualStyle = this.computeHabitualStyle(items);
       },
       error: () => {
         this.itemsCount = 0;
+        this.habitualStyle = 'casual';
       },
     });
   }
@@ -124,6 +132,107 @@ export class ProfileComponent implements OnInit {
         input.value = '';
       },
     });
+  }
+
+  startEdit(): void {
+    this.editName = this.userName;
+    this.editEmail = this.userEmail;
+    this.errorMessage = '';
+    this.isEditing = true;
+  }
+
+  cancelEdit(): void {
+    this.isEditing = false;
+    this.errorMessage = '';
+  }
+
+  saveEdit(): void {
+    if (!this.userId) {
+      this.errorMessage = "No hay sesión activa";
+      return;
+    }
+
+    const name = this.editName.trim();
+    const email = this.editEmail.trim();
+
+    if (!name || !email) {
+      this.errorMessage = "Nombre y email son obligatorios";
+      return;
+    }
+
+    this.errorMessage = '';
+    this.isSaving = true;
+
+    this.profileService
+      .updateProfile(this.userId, { name, email })
+      .subscribe({
+        next: (user) => {
+          this.userName = user.name;
+          this.userEmail = user.email;
+          this.isEditing = false;
+          this.isSaving = false;
+
+          const session = this.authService.getSession();
+          if (session) {
+            this.authService.saveSession({
+              ...session,
+              user: {
+                ...session.user,
+                name: user.name,
+                email: user.email,
+                imageUrl: user.imageUrl ?? session.user.imageUrl ?? null,
+              },
+            });
+          }
+        },
+        error: () => {
+          this.isSaving = false;
+          this.errorMessage = "No se pudo guardar el perfil";
+        },
+      });
+  }
+
+  private computeHabitualStyle(
+    items: Item[]
+  ): 'casual' | 'formal' | 'deportivo' {
+    const favorites = items.filter((item) => item.favorite);
+    if (favorites.length === 0) return 'casual';
+
+    const counts = { casual: 0, formal: 0, deportivo: 0 };
+
+    for (const item of favorites) {
+      for (const raw of item.style) {
+        const key = raw.toLowerCase();
+        if (key === 'casual' || key === 'formal' || key === 'deportivo') {
+          counts[key]++;
+        }
+      }
+    }
+
+    let winner: 'casual' | 'formal' | 'deportivo' = 'casual';
+    let max = -1;
+    for (const style of ['casual', 'formal', 'deportivo'] as const) {
+      if (counts[style] > max) {
+        max = counts[style];
+        winner = style;
+      }
+    }
+    return winner;
+  }
+
+  get styleDescription(): string {
+    switch (this.habitualStyle) {
+      case 'casual':
+        return 'Cómodo, sencillo y muy tuyo.';
+      case 'formal':
+        return 'Pulido, limpio y con intención.';
+      case 'deportivo':
+        return 'Activo, práctico y listo para moverte.';
+      default: {
+        const _exhaustive: never = this.habitualStyle;
+        return _exhaustive;
+      }
+    }
   }
 
 }

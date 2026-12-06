@@ -122,25 +122,70 @@
 
         <div class="my-6 border-t border-lookeo-white/8"></div>
 
-        <dl class="space-y-4 text-sm">
-          <div class="flex items-center justify-between gap-4">
-            <dt class="text-lookeo-gray">Nombre Usuario:</dt>
-            <dd class="text-right text-lookeo-white">{{ userName }}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4">
-            <dt class="text-lookeo-gray">Ubicación:</dt>
-            <dd class="text-right text-lookeo-white">{{ locationShort }}</dd>
-          </div>
-        </dl>
+        @if (!isEditing) {
+          <dl class="space-y-4 text-sm">
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Nombre Usuario:</dt>
+              <dd class="text-lookeo-white break-all">{{ userName }}</dd>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Ubicación:</dt>
+              <dd class="text-lookeo-white break-all">{{ locationShort }}</dd>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Email:</dt>
+              <dd class="text-lookeo-white break-all">{{ userEmail }}</dd>
+            </div>
+          </dl>
 
-        <button
-          type="button"
-          class="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-lookeo-white/20 bg-transparent px-4 py-3 text-sm text-lookeo-white transition hover:bg-lookeo-white/5"
-          disabled
-        >
-          <span aria-hidden="true">✎</span>
-          Editar Perfil
-        </button>
+          <button
+            type="button"
+            class="btn mt-8 flex w-full border-0 items-center justify-center gap-2 rounded-xl bg-lookeo-gold px-4 py-3 text-sm text-lookeo-black transition hover:brightness-110"
+            (click)="startEdit()"
+          >
+            <span aria-hidden="true">✎</span>
+            Editar Perfil
+          </button>
+        } @else {
+          <div class="mt-6 space-y-4 w-full text-left">
+            <label class="block text-xs text-lookeo-gray">
+              Nombre
+              <input
+                type="text"
+                name="editName"
+                class="input mt-1 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
+                [(ngModel)]="editName"
+              />
+            </label>
+
+            <label class="block text-xs text-lookeo-gray">
+              Email
+              <input
+                type="email"
+                name="editEmail"
+                class="input mt-1 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
+                [(ngModel)]="editEmail"
+              />
+            </label>
+            <div class="flex gap-4">
+              <button
+                type="button"
+                class="btn mt-4 flex-1 border border-lookeo-white/20 bg-transparent text-lookeo-white hover:bg-lookeo-white/5"
+                (click)="cancelEdit()"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                class="btn mt-4 flex-1 border-0 bg-lookeo-gold font-semibold text-lookeo-black hover:brightness-110"
+                [disabled]="isSaving"
+                (click)="saveEdit()"
+                >
+                  {{ isSaving ? 'Guardando...' : 'Guardar' }}
+              </button>
+            </div>
+          </div>
+        }
       </div>
     </aside>
 
@@ -151,7 +196,7 @@
           Todo tu estilo, aquí.
         </h2>
         <p class="text-[10px] text-lookeo-gray">
-          {{ itemsCount }} prendas · {{ outfitsCount }} conjuntos
+          {{ itemsCount }} prendas · {{ outfitsCount }} conjuntos (próximamente)
         </p>
       </div>
 
@@ -232,7 +277,7 @@
           <div class="flex items-start justify-between">
             <span class="text-xl text-lookeo-gold" aria-hidden="true">♡</span>
             <span class="text-[9px] font-medium tracking-widest text-lookeo-gold">
-              {{ outfitsCount }} OUTFITS
+              {{ outfitsCount }} OUTFITS (PRÓXIMAMENTE)
             </span>
           </div>
           <div class="flex items-end justify-between gap-3">
@@ -258,7 +303,7 @@
           <p class="text-[9px] font-semibold tracking-[0.2em] text-lookeo-gold">
             TU ESTILO HABITUAL
           </p>
-          <p class="mt-1 text-sm text-lookeo-white">Cómodo, sencillo y muy tuyo.</p>
+          <p class="mt-1 text-sm text-lookeo-white">{{ styleDescription }}</p>
         </div>
 
         <fieldset
@@ -266,20 +311,33 @@
         >
           <legend class="sr-only">Estilo habitual</legend>
 
-          <button
-            type="button"
-            aria-pressed="true"
-            class="cursor-pointer rounded-full bg-lookeo-gold px-4 py-1.5 text-xs font-medium text-lookeo-black"
+          <span
+            [attr.aria-current]="habitualStyle === 'casual' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'casual'"
+            [class.text-lookeo-black]="habitualStyle === 'casual'"
+            [class.text-lookeo-gray]="habitualStyle !== 'casual'"
           >
             Casual
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="cursor-pointer rounded-full px-4 py-1.5 text-xs text-lookeo-gray transition hover:text-lookeo-white"
+          </span>
+          <span
+            [attr.aria-current]="habitualStyle === 'formal' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'formal'"
+            [class.text-lookeo-black]="habitualStyle === 'formal'"
+            [class.text-lookeo-gray]="habitualStyle !== 'formal'"
           >
-            Urbano
-          </button>
+            Formal
+          </span>
+          <span
+            [attr.aria-current]="habitualStyle === 'deportivo' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'deportivo'"
+            [class.text-lookeo-black]="habitualStyle === 'deportivo'"
+            [class.text-lookeo-gray]="habitualStyle !== 'deportivo'"
+          >
+            Deportivo
+          </span>
         </fieldset>
       </div>
 

@@ -16,10 +16,3 @@ export const appConfig: ApplicationConfig = {
   ]
 };
 
-export const CLOUDINARY = {
-  cloudName: 'dvukjslv7',
-  uploadPreset: 'lookeo_items',
-  maxBytes: 10 * 1024 * 1024,
-  acceptedTypes: ['image/jpeg', 'image/png'] as const,
-};
-

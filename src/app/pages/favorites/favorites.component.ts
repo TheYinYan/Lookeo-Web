@@ -8,7 +8,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-favorites',
   imports: [FormsModule, RouterLink],
   templateUrl: './favorites.component.html',
-  styleUrl: './favorites.component.css',
 })
 export class FavoritesComponent implements OnInit {
   items: Item[] = [];

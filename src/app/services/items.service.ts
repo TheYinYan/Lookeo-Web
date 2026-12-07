@@ -17,8 +17,16 @@ export class ItemsService {
     });
   }
 
-  postItem(item: CreateItemPayload): Observable<Item> {
-    return this.http.post<Item>(this.apiUrl, item, { headers: this.getHeaders() });
+  postItem(
+    data: Omit<CreateItemPayload, 'imgUrl'>,
+    images: File[] = [],
+  ): Observable<Item> {
+    const body = new FormData();
+    body.append('data', JSON.stringify(data));
+    for (const file of images) {
+      body.append('images', file);
+    }
+    return this.http.post<Item>(this.apiUrl, body, { headers: this.getHeaders() });
   }
 
   getItems(): Observable<Item[]> {
@@ -29,8 +37,17 @@ export class ItemsService {
     return this.http.get<Item>(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }
 
-  putItem(id: number, item: UpdateItemPayload): Observable<Item> {
-    return this.http.put<Item>(`${this.apiUrl}/${id}`, item, { headers: this.getHeaders() });
+  putItem(
+    id: number,
+    data: Omit<UpdateItemPayload, 'imgUrl'>,
+    images: File[] = [],
+  ): Observable<Item> {
+    const body = new FormData();
+    body.append('data', JSON.stringify(data));
+    for (const file of images) {
+      body.append('images', file);
+    }
+    return this.http.put<Item>(`${this.apiUrl}/${id}`, body, { headers: this.getHeaders() });
   }
 
   deleteItem(id: number): Observable<void> {

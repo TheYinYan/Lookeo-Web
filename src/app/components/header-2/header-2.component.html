@@ -1,4 +1,147 @@
-<div class="header-logo">
-  <img src="assets/logo.svg" alt="Logo Lookeo" />
-  <h3 class="logo-text">Lookeo</h3>
-</div>
+<header class="grid w-full grid-cols-[1fr_auto_1fr] items-center px-4 pt-4">
+  <div class="justify-self-start">
+    @if (
+      router.url === "/profile" ||
+      router.url === "/wardrobe/new" ||
+      this.checkRoute(router.url)
+    ) {
+      <button
+        type="button"
+        aria-label="Volver"
+        class="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-2 text-lookeo-white transition-transform duration-200"
+        (click)="goBack()"
+      >
+        <span aria-hidden="true" class="text-3xl font-light">←</span>
+      </button>
+    }
+  </div>
+
+  <div class="col-start-2 flex items-center gap-8">
+    <img class="h-20 w-20" src="assets/logo.svg" alt="Logo Lookeo" />
+    <h3 class="font-display text-5xl font-normal text-lookeo-gold">Lookeo</h3>
+  </div>
+
+  <div class="col-start-3 justify-self-end pr-2 sm:pr-6">
+    <div class="dropdown dropdown-end">
+      <button
+        type="button"
+        class="btn btn-ghost btn-square border-0 text-lookeo-white hover:bg-lookeo-white/5"
+        aria-label="Menú de cuenta"
+      >
+        <!-- Hamburguesa -->
+        <svg
+          class="size-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+
+      <ul
+        class="menu dropdown-content z-50 mt-2 w-52 rounded-xl border border-lookeo-white/10 bg-lookeo-surface p-2 shadow-xl"
+      >
+        <li>
+          <a
+            routerLink="/profile"
+            class="rounded-lg text-lookeo-white hover:bg-lookeo-surface-hover"
+          >
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 19.5c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" />
+            </svg>
+            Mi perfil
+          </a>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="rounded-lg text-error hover:bg-lookeo-surface-hover"
+            (click)="logoutModal.showModal()"
+          >
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Cerrar sesión
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<dialog #logoutModal class="modal">
+  <div
+    class="modal-box max-w-[400px] bg-lookeo-surface text-center shadow-2xl"
+  >
+    <div
+      class="mx-auto mb-3.5 grid size-11 place-items-center rounded-full border border-lookeo-white/10 bg-lookeo-surface-hover text-lookeo-gold"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+    </div>
+
+    <h2 class="font-display text-xl font-normal text-lookeo-white">
+      ¿Seguro que quieres cerrar sesión?
+    </h2>
+    <p class="mt-2 mb-5 text-sm leading-snug text-lookeo-gray">
+      Tu armario y tus conjuntos seguirán aquí cuando vuelvas.
+    </p>
+
+    <form method="dialog" class="modal-action mt-0 flex w-full flex-col gap-2.5">
+      <button
+        class="btn w-full border border-lookeo-white/20 bg-transparent font-medium text-lookeo-white hover:bg-lookeo-white/5"
+      >
+        Cancelar
+      </button>
+      <button
+        class="btn w-full border-0 bg-lookeo-gold font-semibold text-lookeo-black hover:brightness-110"
+        (click)="logout()"
+      >
+        Cerrar sesión
+      </button>
+    </form>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
+</dialog>
+

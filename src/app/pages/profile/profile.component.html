@@ -1,41 +1,345 @@
-<div class="title">
-  <span class="top-text">TU ESPACIO PERSONAL</span>
-  <h1 class="titulo">Mi perfil</h1>
-  <span class="bottom-text"
-    >Tu estilo cambia contigo. Este es tu punto de partida.</span
+<main class="mx-auto w-full max-w-330 px-4 py-8 sm:px-8 lg:py-10">
+  <header class="mb-8">
+    <p
+      class="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-lookeo-gold"
+    >
+      Tu espacio personal
+    </p>
+    <h1
+      class="font-display text-4xl font-normal tracking-wide text-lookeo-white sm:text-5xl"
+    >
+      Mi perfil
+    </h1>
+    <p class="mt-2 max-w-xl text-xs text-lookeo-gray">
+      Tu estilo cambia contigo. Este es tu punto de partida.
+    </p>
+  </header>
+
+  <div
+    class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:gap-8"
   >
-</div>
+    <!-- Columna izquierda: tarjeta de perfil -->
+    <aside class="rounded-3xl bg-lookeo-surface p-6 sm:p-8">
+      <div class="flex flex-col items-center text-center">
+        <div class="relative mb-5">
+          @if (avatarUrl) {
+            <img
+              [src]="avatarUrl"
+              [alt]="'Foto de perfil de ' + userName"
+              class="size-28 rounded-full object-cover ring-1 ring-lookeo-white/10 sm:size-32"
+            />
+          } @else {
+            <div
+              class="grid size-28 place-items-center rounded-full bg-lookeo-dark-gray text-lookeo-gray ring-1 ring-lookeo-white/10 sm:size-32"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+              <span class="sr-only">Sin foto de perfil</span>
+            </div>
+          }
+          <span
+            class="absolute bottom-1 right-1 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lookeo-black shadow"
+            aria-hidden="true"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+              />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </span>
+        </div>
 
-<button class="logoutBtn" (click)="logoutModal.showModal()">
-  Cerrar sesión
-</button>
+        <h2 class="font-display text-3xl font-normal text-lookeo-white">
+          {{ userName }}
+        </h2>
+        <p class="mt-2 flex items-center gap-1.5 text-xs text-lookeo-gray">
+          <span aria-hidden="true">⌖</span>
+          {{ locationLabel }}
+        </p>
 
-<dialog #logoutModal class="modal">
-  <div class="confirm-logout">
-    <div class="logout-icon">
-      <svg
-        xmlns="http://w3.org"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        <label for="profile-avatar-input" class="sr-only">
+          Subir foto de perfil
+        </label>
+        <input
+          id="profile-avatar-input"
+          #avatarInput
+          type="file"
+          class="hidden"
+          accept="image/jpeg,image/png"
+          (change)="onAvatarSelected($event)"
+        />
+
+        <div
+          class="mt-5 flex flex-wrap items-center justify-center gap-5 text-xs text-lookeo-gold"
+        >
+          <button
+            type="button"
+            class="inline-flex cursor-pointer items-center gap-2 bg-transparent p-0 disabled:cursor-not-allowed"
+            [disabled]="isUploadingAvatar"
+            (click)="avatarInput.click()"
+          >
+            <span aria-hidden="true">↑</span>
+            {{ isUploadingAvatar ? "Subiendo..." : "Subir foto" }}
+          </button>
+
+          <button
+            type="button"
+            class="inline-flex cursor-not-allowed items-center gap-2 bg-transparent p-0"
+            disabled
+          >
+            <span aria-hidden="true">◎</span>
+            Tomar foto
+          </button>
+        </div>
+
+        @if (errorMessage) {
+          <p class="mt-3 text-center text-xs text-error">{{ errorMessage }}</p>
+        }
+
+        <div class="my-6 border-t border-lookeo-white/8"></div>
+
+        @if (!isEditing) {
+          <dl class="space-y-4 text-sm">
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Nombre Usuario:</dt>
+              <dd class="text-lookeo-white break-all">{{ userName }}</dd>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Ubicación:</dt>
+              <dd class="text-lookeo-white break-all">{{ locationShort }}</dd>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Email:</dt>
+              <dd class="text-lookeo-white break-all">{{ userEmail }}</dd>
+            </div>
+          </dl>
+
+          <button
+            type="button"
+            class="btn mt-8 flex w-full border-0 items-center justify-center gap-2 rounded-xl bg-lookeo-gold px-4 py-3 text-sm text-lookeo-black transition hover:brightness-110"
+            (click)="startEdit()"
+          >
+            <span aria-hidden="true">✎</span>
+            Editar Perfil
+          </button>
+        } @else {
+          <div class="mt-6 space-y-4 w-full text-left">
+            <label class="block text-xs text-lookeo-gray">
+              Nombre
+              <input
+                type="text"
+                name="editName"
+                class="input mt-1 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
+                [(ngModel)]="editName"
+              />
+            </label>
+
+            <label class="block text-xs text-lookeo-gray">
+              Email
+              <input
+                type="email"
+                name="editEmail"
+                class="input mt-1 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
+                [(ngModel)]="editEmail"
+              />
+            </label>
+            <div class="flex gap-4">
+              <button
+                type="button"
+                class="btn mt-4 flex-1 border border-lookeo-white/20 bg-transparent text-lookeo-white hover:bg-lookeo-white/5"
+                (click)="cancelEdit()"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                class="btn mt-4 flex-1 border-0 bg-lookeo-gold font-semibold text-lookeo-black hover:brightness-110"
+                [disabled]="isSaving"
+                (click)="saveEdit()"
+                >
+                  {{ isSaving ? 'Guardando...' : 'Guardar' }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </aside>
+
+    <!-- Columna derecha: accesos -->
+    <section>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <h2 class="text-sm font-medium text-lookeo-white sm:text-base">
+          Todo tu estilo, aquí.
+        </h2>
+        <p class="text-[10px] text-lookeo-gray">
+          {{ itemsCount }} prendas · {{ outfitsCount }} conjuntos (próximamente)
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <a
+          routerLink="/home"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
+        >
+          <div class="flex items-start justify-between">
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">☀</span>
+          </div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-base text-lookeo-white">Conjuntos de hoy</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
+                Una propuesta para lo que te espera.
+              </p>
+            </div>
+            <span
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
+              aria-hidden="true"
+              >→</span
+            >
+          </div>
+        </a>
+
+        <a
+          routerLink="/probador"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
+        >
+          <div class="flex items-start justify-between">
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">▢</span>
+          </div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-base text-lookeo-white">Probador</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
+                Descubre cómo te queda tu próximo look.
+              </p>
+            </div>
+            <span
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
+              aria-hidden="true"
+              >→</span
+            >
+          </div>
+        </a>
+
+        <a
+          routerLink="/wardrobe"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
+        >
+          <div class="flex items-start justify-between">
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">◫</span>
+            <span class="text-[9px] font-medium tracking-widest text-lookeo-gold">
+              {{ itemsCount }} PRENDAS
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-base text-lookeo-white">Mi Ropero ({{ itemsCount }})</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
+                Redescubre las prendas que ya tienes.
+              </p>
+            </div>
+            <span
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
+              aria-hidden="true"
+              >→</span
+            >
+          </div>
+        </a>
+
+        <a
+          routerLink="/outfits"
+          class="group flex min-h-40 flex-col justify-between rounded-2xl bg-lookeo-surface p-5 transition hover:bg-lookeo-surface-hover"
+        >
+          <div class="flex items-start justify-between">
+            <span class="text-xl text-lookeo-gold" aria-hidden="true">♡</span>
+            <span class="text-[9px] font-medium tracking-widest text-lookeo-gold">
+              {{ outfitsCount }} OUTFITS (PRÓXIMAMENTE)
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-base text-lookeo-white">Mis Outfits</h3>
+              <p class="mt-1 text-[10px] leading-relaxed text-lookeo-gray">
+                Los looks que quieres volver a llevar.
+              </p>
+            </div>
+            <span
+              class="text-lookeo-gray transition group-hover:text-lookeo-gold"
+              aria-hidden="true"
+              >→</span
+            >
+          </div>
+        </a>
+      </div>
+
+      <div
+        class="mt-3 flex flex-col gap-4 rounded-2xl bg-lookeo-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
       >
-        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-        <polyline points="16 17 21 12 16 7" />
-        <line x1="21" y1="12" x2="9" y2="12" />
-      </svg>
-    </div>
+        <div>
+          <p class="text-[9px] font-semibold tracking-[0.2em] text-lookeo-gold">
+            TU ESTILO HABITUAL
+          </p>
+          <p class="mt-1 text-sm text-lookeo-white">{{ styleDescription }}</p>
+        </div>
 
-    <h2>¿Seguro que quieres cerrar sesión?</h2>
-    <p>Tu armario y tus conjuntos seguirán aquí cuando vuelvas.</p>
+        <fieldset
+          class="inline-flex items-center gap-1 rounded-full border border-lookeo-white/10 bg-lookeo-black/30 p-1"
+        >
+          <legend class="sr-only">Estilo habitual</legend>
 
-    <form method="dialog" class="modal-actions">
-      <button class="btn-cancel">Cancelar</button>
-      <button class="btn-confirm" (click)="logout()">Cerrar sesión</button>
-    </form>
+          <span
+            [attr.aria-current]="habitualStyle === 'casual' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'casual'"
+            [class.text-lookeo-black]="habitualStyle === 'casual'"
+            [class.text-lookeo-gray]="habitualStyle !== 'casual'"
+          >
+            Casual
+          </span>
+          <span
+            [attr.aria-current]="habitualStyle === 'formal' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'formal'"
+            [class.text-lookeo-black]="habitualStyle === 'formal'"
+            [class.text-lookeo-gray]="habitualStyle !== 'formal'"
+          >
+            Formal
+          </span>
+          <span
+            [attr.aria-current]="habitualStyle === 'deportivo' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'deportivo'"
+            [class.text-lookeo-black]="habitualStyle === 'deportivo'"
+            [class.text-lookeo-gray]="habitualStyle !== 'deportivo'"
+          >
+            Deportivo
+          </span>
+        </fieldset>
+      </div>
+    </section>
   </div>
-</dialog>
+</main>

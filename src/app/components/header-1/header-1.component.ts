@@ -4,7 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-header-1',
   imports: [],
   templateUrl: './header-1.component.html',
-  styleUrl: './header-1.component.css'
 })
 export class Header1Component {
 

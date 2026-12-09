@@ -44,7 +44,7 @@
           #fileInput
           type="file"
           class="hidden"
-          accept="image/jpeg,image/png"
+          accept="image/jpeg,image/png,image/webp"
           (change)="onFileSelected($event)"
         />
 
@@ -52,10 +52,9 @@
           <button
             type="button"
             class="btn border-0 bg-lookeo-dark-gray text-lookeo-white"
-            [disabled]="isUploading"
             (click)="fileInput.click()"
           >
-            {{ isUploading ? 'Subiendo...' : 'Subir foto' }}
+            Subir foto
           </button>
 
           <!-- Cámara real = móvil; en web puedes dejarlo disabled o usar capture -->
@@ -68,7 +67,7 @@
           <p class="text-xs text-error">{{ uploadError }}</p>
         }
         <p class="text-xs text-lookeo-gray">
-          JPG o PNG · Hasta 10 MB. Una prenda por foto.
+          JPG, PNG o WEBP · Hasta 10 MB. Una prenda por foto.
         </p>
 
         <div class="rounded-xl bg-lookeo-dark-gray p-4 text-sm text-lookeo-gray">
@@ -227,7 +226,7 @@
             <button
               type="submit"
               class="btn border-0 bg-lookeo-gold text-lookeo-black"
-              [disabled]="isSaving || isUploading"
+              [disabled]="isSaving"
             >
               {{ isSaving ? "Guardando..." : "Guardar prenda" }}
             </button>

@@ -122,25 +122,70 @@
 
         <div class="my-6 border-t border-lookeo-white/8"></div>
 
-        <dl class="space-y-4 text-sm">
-          <div class="flex items-center justify-between gap-4">
-            <dt class="text-lookeo-gray">Nombre Usuario:</dt>
-            <dd class="text-right text-lookeo-white">{{ userName }}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4">
-            <dt class="text-lookeo-gray">Ubicación:</dt>
-            <dd class="text-right text-lookeo-white">{{ locationShort }}</dd>
-          </div>
-        </dl>
+        @if (!isEditing) {
+          <dl class="space-y-4 text-sm">
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Nombre Usuario:</dt>
+              <dd class="text-lookeo-white break-all">{{ userName }}</dd>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Ubicación:</dt>
+              <dd class="text-lookeo-white break-all">{{ locationShort }}</dd>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <dt class="text-lookeo-gray shrink-0">Email:</dt>
+              <dd class="text-lookeo-white break-all">{{ userEmail }}</dd>
+            </div>
+          </dl>
 
-        <button
-          type="button"
-          class="mt-8 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-lookeo-white/20 bg-transparent px-4 py-3 text-sm text-lookeo-white transition hover:bg-lookeo-white/5"
-          disabled
-        >
-          <span aria-hidden="true">✎</span>
-          Editar Perfil
-        </button>
+          <button
+            type="button"
+            class="btn mt-8 flex w-full border-0 items-center justify-center gap-2 rounded-xl bg-lookeo-gold px-4 py-3 text-sm text-lookeo-black transition hover:brightness-110"
+            (click)="startEdit()"
+          >
+            <span aria-hidden="true">✎</span>
+            Editar Perfil
+          </button>
+        } @else {
+          <div class="mt-6 space-y-4 w-full text-left">
+            <label class="block text-xs text-lookeo-gray">
+              Nombre
+              <input
+                type="text"
+                name="editName"
+                class="input mt-1 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
+                [(ngModel)]="editName"
+              />
+            </label>
+
+            <label class="block text-xs text-lookeo-gray">
+              Email
+              <input
+                type="email"
+                name="editEmail"
+                class="input mt-1 w-full border-0 bg-lookeo-dark-gray text-lookeo-white"
+                [(ngModel)]="editEmail"
+              />
+            </label>
+            <div class="flex gap-4">
+              <button
+                type="button"
+                class="btn mt-4 flex-1 border border-lookeo-white/20 bg-transparent text-lookeo-white hover:bg-lookeo-white/5"
+                (click)="cancelEdit()"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                class="btn mt-4 flex-1 border-0 bg-lookeo-gold font-semibold text-lookeo-black hover:brightness-110"
+                [disabled]="isSaving"
+                (click)="saveEdit()"
+                >
+                  {{ isSaving ? 'Guardando...' : 'Guardar' }}
+              </button>
+            </div>
+          </div>
+        }
       </div>
     </aside>
 
@@ -151,7 +196,7 @@
           Todo tu estilo, aquí.
         </h2>
         <p class="text-[10px] text-lookeo-gray">
-          {{ itemsCount }} prendas · {{ outfitsCount }} conjuntos
+          {{ itemsCount }} prendas · {{ outfitsCount }} conjuntos (próximamente)
         </p>
       </div>
 
@@ -232,7 +277,7 @@
           <div class="flex items-start justify-between">
             <span class="text-xl text-lookeo-gold" aria-hidden="true">♡</span>
             <span class="text-[9px] font-medium tracking-widest text-lookeo-gold">
-              {{ outfitsCount }} OUTFITS
+              {{ outfitsCount }} OUTFITS (PRÓXIMAMENTE)
             </span>
           </div>
           <div class="flex items-end justify-between gap-3">
@@ -258,7 +303,7 @@
           <p class="text-[9px] font-semibold tracking-[0.2em] text-lookeo-gold">
             TU ESTILO HABITUAL
           </p>
-          <p class="mt-1 text-sm text-lookeo-white">Cómodo, sencillo y muy tuyo.</p>
+          <p class="mt-1 text-sm text-lookeo-white">{{ styleDescription }}</p>
         </div>
 
         <fieldset
@@ -266,84 +311,35 @@
         >
           <legend class="sr-only">Estilo habitual</legend>
 
-          <button
-            type="button"
-            aria-pressed="true"
-            class="cursor-pointer rounded-full bg-lookeo-gold px-4 py-1.5 text-xs font-medium text-lookeo-black"
+          <span
+            [attr.aria-current]="habitualStyle === 'casual' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'casual'"
+            [class.text-lookeo-black]="habitualStyle === 'casual'"
+            [class.text-lookeo-gray]="habitualStyle !== 'casual'"
           >
             Casual
-          </button>
-          <button
-            type="button"
-            aria-pressed="false"
-            class="cursor-pointer rounded-full px-4 py-1.5 text-xs text-lookeo-gray transition hover:text-lookeo-white"
+          </span>
+          <span
+            [attr.aria-current]="habitualStyle === 'formal' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'formal'"
+            [class.text-lookeo-black]="habitualStyle === 'formal'"
+            [class.text-lookeo-gray]="habitualStyle !== 'formal'"
           >
-            Urbano
-          </button>
+            Formal
+          </span>
+          <span
+            [attr.aria-current]="habitualStyle === 'deportivo' ? 'true' : null"
+            class="rounded-full px-4 py-1.5 text-xs font-medium transition"
+            [class.bg-lookeo-gold]="habitualStyle === 'deportivo'"
+            [class.text-lookeo-black]="habitualStyle === 'deportivo'"
+            [class.text-lookeo-gray]="habitualStyle !== 'deportivo'"
+          >
+            Deportivo
+          </span>
         </fieldset>
-      </div>
-
-      <div class="mt-6 flex justify-end">
-        <button
-          type="button"
-          class="inline-flex cursor-pointer items-center gap-2 bg-transparent p-0 text-xs text-lookeo-gray transition hover:text-lookeo-white"
-          (click)="logoutModal.showModal()"
-        >
-          <span aria-hidden="true">⎋</span>
-          Cerrar sesión
-        </button>
       </div>
     </section>
   </div>
 </main>
-
-<dialog #logoutModal class="modal">
-  <div
-    class="modal-box max-w-[400px] bg-lookeo-surface text-center shadow-2xl"
-  >
-    <div
-      class="mx-auto mb-3.5 grid size-11 place-items-center rounded-full border border-lookeo-white/10 bg-lookeo-surface-hover text-lookeo-gold"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-        <polyline points="16 17 21 12 16 7" />
-        <line x1="21" y1="12" x2="9" y2="12" />
-      </svg>
-    </div>
-
-    <h2 class="font-display text-xl font-normal text-lookeo-white">
-      ¿Seguro que quieres cerrar sesión?
-    </h2>
-    <p class="mt-2 mb-5 text-sm leading-snug text-lookeo-gray">
-      Tu armario y tus conjuntos seguirán aquí cuando vuelvas.
-    </p>
-
-    <form method="dialog" class="modal-action mt-0 flex w-full flex-col gap-2.5">
-      <button
-        class="btn w-full border border-lookeo-white/20 bg-transparent font-medium text-lookeo-white hover:bg-lookeo-white/5"
-      >
-        Cancelar
-      </button>
-      <button
-        class="btn w-full border-0 bg-lookeo-gold font-semibold text-lookeo-black hover:brightness-110"
-        (click)="logout()"
-      >
-        Cerrar sesión
-      </button>
-    </form>
-  </div>
-  <form method="dialog" class="modal-backdrop">
-    <button>close</button>
-  </form>
-</dialog>

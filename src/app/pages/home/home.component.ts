@@ -1,9 +1,8 @@
 import { Component, input } from '@angular/core';
-import { Users } from '../../models/users';
 import { DatePipe } from '@angular/common';
-import { ItemsService } from '../../services/items.service';
 import { Item } from '../../models/items';
 import { AuthService } from '../../services/auth.service';
+import { ProfileService } from '../../services/profile.service';
 
 @Component({
   selector: 'app-home',
@@ -11,23 +10,37 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
-  constructor(private readonly authService: AuthService) { }
+  constructor(private readonly authService: AuthService, private readonly profileService: ProfileService) { }
 
   items: Item[] = [];
   isLoading = false;
   errorMessage = '';
 
   today = new Date();
-  user: Users = {
-    name: '',
-    email: '',
-    password: '',
-  };
+  userName = 'Usuario';
 
   ngOnInit(): void {
     const session = this.authService.getSession();
-    if (session) this.user = session.user;
+    if (!session?.user?.id) {
+      this.errorMessage = 'No hay sesión activa';
+      return;
+    }
+
+    this.userName = session.user.name;
+     this.loadProfile(session.user.id);
   }
 
-
+   private loadProfile(id: number): void  {
+    this.isLoading = true;
+    this.profileService.getProfile(id).subscribe({
+      next: (user) => {
+        this.userName = user.name;
+        this.isLoading = false;
+      },
+      error: () => {
+        this.errorMessage = 'No se pudo cargar el perfil';
+        this.isLoading = false;
+      },
+    });
+  }
 }

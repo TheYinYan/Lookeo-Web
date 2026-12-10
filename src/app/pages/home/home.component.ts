@@ -35,6 +35,7 @@ export class HomeComponent {
     this.profileService.getProfile(id).subscribe({
       next: (user) => {
         this.userName = user.name;
+        localStorage.setItem('user', JSON.stringify(user));
         this.isLoading = false;
       },
       error: () => {

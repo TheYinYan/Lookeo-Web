@@ -61,6 +61,7 @@ export class ProfileComponent implements OnInit {
         this.userName = user.name;
         this.userEmail = user.email;
         this.avatarUrl = user.imageUrl ?? null;
+        localStorage.setItem('user', JSON.stringify(user));
         this.isLoading = false;
       },
       error: () => {

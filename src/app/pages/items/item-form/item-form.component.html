@@ -30,7 +30,9 @@
             class="aspect-4/5 w-full object-cover"
           />
           @if (hasCustomImage) {
-            <span class="badge absolute left-3 top-3 border-0 bg-lookeo-black text-lookeo-white">
+            <span
+              class="badge absolute left-3 top-3 border-0 bg-lookeo-black text-lookeo-white"
+            >
               ✓ Foto lista
             </span>
           }
@@ -56,11 +58,6 @@
           >
             Subir foto
           </button>
-
-          <!-- Cámara real = móvil; en web puedes dejarlo disabled o usar capture -->
-          <button type="button" class="btn border-0 bg-lookeo-dark-gray text-lookeo-white" disabled>
-            Tomar foto
-          </button>
         </div>
 
         @if (uploadError) {
@@ -70,7 +67,9 @@
           JPG, PNG o WEBP · Hasta 10 MB. Una prenda por foto.
         </p>
 
-        <div class="rounded-xl bg-lookeo-dark-gray p-4 text-sm text-lookeo-gray">
+        <div
+          class="rounded-xl bg-lookeo-dark-gray p-4 text-sm text-lookeo-gray"
+        >
           <p class="font-medium text-lookeo-gold">Que se vea tal como es.</p>
           <p class="mt-1">
             Elige un fondo liso, buena luz y encuadra la prenda completa.

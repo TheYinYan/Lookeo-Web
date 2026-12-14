@@ -83,7 +83,7 @@
           >
             <a
               [routerLink]="['/outfits', outfit.id]"
-              class="block h-full w-full"
+              class="block h-full w-full cursor-default"
             >
               <img
                 [src]="imgUrl"
@@ -94,7 +94,7 @@
 
             <button
               type="button"
-              class="absolute top-2 left-2 z-10 grid size-8 place-items-center rounded-full text-lg leading-none shadow"
+              class="absolute top-2 left-2 z-10 cursor-pointer grid size-8 place-items-center rounded-full text-lg leading-none shadow"
               [ngClass]="
                 outfit.favorite
                   ? 'bg-lookeo-gold text-lookeo-black'
@@ -111,7 +111,7 @@
             <div class="absolute top-2 right-2 z-10">
               <button
                 type="button"
-                class="grid size-8 place-items-center rounded-full border-0 bg-black/70 p-0 text-lg leading-none text-lookeo-white shadow"
+                class="grid size-8 cursor-pointer place-items-center rounded-full border-0 bg-black/70 p-0 text-lg leading-none text-lookeo-white shadow"
                 (click)="onOption(outfit.id); $event.preventDefault()"
                 aria-label="Más opciones"
               >

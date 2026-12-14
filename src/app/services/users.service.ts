@@ -7,7 +7,7 @@ import { Users } from '../models/users';
 })
 export class UsersService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://server-lookeo.vercel.app/api/users';
+  private apiUrl = 'http://localhost:3000/api/users';
 
   getUsers(name?: string, email?: string, password?: string) {
     let params = new HttpParams();

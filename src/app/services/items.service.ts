@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class ItemsService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://server-lookeo.vercel.app/api/items';
+  private apiUrl = 'http://localhost:3000/api/items';
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('token') ?? '';

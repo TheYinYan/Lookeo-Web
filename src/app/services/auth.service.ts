@@ -8,7 +8,7 @@ import { AuthResponse } from '../models/auth-response';
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://server-lookeo.vercel.app/api/auth';
+  private apiUrl = 'http://localhost:3000/api/auth';
 
   postLogin(user: Users) {
     return this.http.post<AuthResponse>(this.apiUrl + '/login', user);

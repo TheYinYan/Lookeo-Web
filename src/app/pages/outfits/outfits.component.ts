@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { OUTFITS_SEASONS, OUTFITS_STYLES, DEFAULT_OUTFITS_IMAGE_URL } from '../../models/outfits-options';
 import { OutfitsService } from '../../services/outfits.service';
 import { AuthService } from '../../services/auth.service';
@@ -7,7 +8,7 @@ import { Outfit } from '../../models/outfits';
 import { NgClass } from '@angular/common';
 @Component({
   selector: 'app-outfits',
-  imports: [RouterLink, NgClass],
+  imports: [RouterLink,FormsModule, NgClass],
   templateUrl: './outfits.component.html',
 })
 export class OutfitsComponent {
@@ -92,6 +93,22 @@ export class OutfitsComponent {
         console.error('Error updating favorite status:', error);
         alert('No se pudo actualizar el estado de favorito.');
       },
+    });
+  }
+
+  get filteredOutfits(): Outfit[] {
+      const q = this.search.trim().toLowerCase();
+
+      const filtered = this.outfits.filter((outfit) => {
+      const matchesSearch = !q || outfit.name.toLowerCase().includes(q) || (outfit.description ?? '').toLowerCase().includes(q);
+
+      return matchesSearch;
+    });
+
+    return filtered.sort((a, b) => {
+      const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return dateB - dateA;
     });
   }
 }

@@ -22,13 +22,59 @@
     </a>
   </header>
 
+  <div class="mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px_180px]">
+    <div>
+      <label for="wardrobe-search" class="sr-only">Buscar una prenda</label>
+      <input
+        id="wardrobe-search"
+        type="text"
+        class="input h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
+        placeholder="Buscar una prenda..."
+        [(ngModel)]="search"
+      />
+    </div>
+
+    <div>
+      <label for="filter-season" class="sr-only">Temporada</label>
+      <select
+        id="filter-season"
+        class="select h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
+        [(ngModel)]="filterSeason"
+      >
+        <option value="">Temporada: todas</option>
+        @for (s of seasons; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="filter-style" class="sr-only">Estilo</label>
+      <select
+        id="filter-style"
+        class="select h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
+        [(ngModel)]="filterStyle"
+      >
+        <option value="">Estilo: todos</option>
+        @for (st of styles; track st) {
+          <option [value]="st">{{ st }}</option>
+        }
+      </select>
+    </div>
+    <p class="mt-2 text-xs text-lookeo-gray">
+      {{ outfits.length }} conjuntos guardados
+    </p>
+  </div>
+
+
+
     @if (isLoading) {
     <p class="rounded-xl bg-lookeo-white/4 p-5 text-xs text-lookeo-gray">
       Cargando prendas...
     </p>
   } @else {
     <div class="grid grid-cols-2 gap-3 pb-4 md:grid-cols-3 lg:grid-cols-4">
-      @for (outfit of outfits; track outfit.id) {
+      @for (outfit of filteredOutfits; track outfit.id) {
         <article
           class="overflow-hidden rounded-xl bg-lookeo-surface ring-1 ring-lookeo-white/5"
         >

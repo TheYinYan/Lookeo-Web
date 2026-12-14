@@ -28,4 +28,6 @@ export interface CreateOutfitPayload {
 export interface UpdateOutfitPayload {
   name?: string;
   itemIds?: number[];
+  // description?: string;
+  // favorite?: boolean;
 }

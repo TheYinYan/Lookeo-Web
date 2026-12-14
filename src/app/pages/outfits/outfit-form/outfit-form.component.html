@@ -1,0 +1,133 @@
+<div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:py-10">
+  <header class="mb-7">
+    <p class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-lookeo-gold">
+      {{ isEditMode() ? 'EDITAR OUTFIT' : 'PRUEBA NUEVAS POSIBILIDADES' }}
+    </p>
+    <h1 class="font-display text-4xl font-normal tracking-wide text-lookeo-white sm:text-5xl">
+      {{ form.controls.name.value || 'Nuevo outfit' }}
+    </h1>
+    <p class="mt-2 text-xs text-lookeo-gray">
+      Tus prendas, tu foto y un conjunto que se siente como tú.
+    </p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-1 gap-10 lg:grid-cols-2">
+    <section class="flex flex-col items-center gap-4 lg:items-start">
+      <div
+        class="aspect-4/5 w-full max-w-[400px] overflow-hidden rounded-xl bg-lookeo-dark-gray ring-1 ring-lookeo-white/10"
+      >
+        <img
+          [src]="previewUrl"
+          [alt]="form.controls.name.value || 'Outfit'"
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <label for="item-photo-input" class="sr-only">Subir foto del outfit</label>
+      <input
+        id="item-photo-input"
+        #fileInput
+        type="file"
+        class="hidden"
+        accept="image/jpeg,image/png,image/webp"
+        (change)="onFileSelected($event)"
+      />
+
+      <div class="flex flex-col items-center gap-2 lg:items-start">
+        <button
+          type="button"
+          class="btn border-0 bg-lookeo-dark-gray text-lookeo-white"
+          (click)="fileInput.click()"
+        >
+          Subir foto
+        </button>
+
+        @if (uploadError) {
+          <p class="text-xs text-error">{{ uploadError }}</p>
+        }
+        <p class="text-xs text-lookeo-gray">
+          JPG, PNG o WEBP · Hasta 10 MB.
+        </p>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-display text-2xl text-lookeo-white">Personaliza tu outfit</h2>
+        <p class="mt-1 text-xs text-lookeo-gray">
+          Elige las prendas y ponle un nombre fácil de recordar.
+        </p>
+      </div>
+
+      <div>
+        <label for="outfit-name" class="mb-1.5 block text-xs text-lookeo-gray">
+          Nombre del outfit
+        </label>
+        <input
+          id="outfit-name"
+          formControlName="name"
+          class="input h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
+          placeholder="Ej. Casual de entretiempo"
+        />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <p class="mt-1.5 text-[10px] text-error">El nombre es obligatorio.</p>
+        }
+      </div>
+
+      <section>
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="font-display text-2xl text-lookeo-white">Elige tus prendas</h2>
+          <span class="text-[10px] font-semibold text-lookeo-gold">
+            De mi ropero · {{ selectedIds.length }}
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          @for (group of groupedItems; track group.key) {
+            <div>
+              <label class="mb-2 block text-xs text-lookeo-white">
+                {{ group.label }}
+              </label>
+              <select
+                class="select h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
+                [value]="selectedByCategory[group.key] ?? ''"
+                (change)="onCategoryChange(group.key, $any($event.target).value)"
+              >
+                <option value="">Sin seleccionar</option>
+                @for (item of group.items; track item.id) {
+                  <option [value]="item.id">
+                    {{ item.category }} · {{ item.color.join(', ') }} ·
+                    {{ item.season.join(', ') }} · {{ item.style.join(', ') }}
+                  </option>
+                }
+              </select>
+            </div>
+          }
+        </div>
+      </section>
+
+      @if (errorMessage) {
+        <p class="rounded-xl bg-error/10 p-4 text-xs text-error ring-1 ring-error/20" role="alert">
+          {{ errorMessage }}
+        </p>
+      }
+
+      <div class="flex items-center justify-between border-t border-lookeo-white/5 pt-5">
+        <button
+          type="button"
+          class="cursor-pointer border-0 bg-transparent text-xs text-lookeo-gray hover:text-lookeo-white"
+          (click)="cancel()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn h-12 w-full max-w-xs rounded-xl border-0 bg-lookeo-gold text-sm font-semibold text-lookeo-black disabled:opacity-50"
+          [disabled]="isSaving"
+        >
+          {{ isSaving ? 'Guardando...' : isEditMode() ? 'Guardar cambios' : 'Crear outfit' }}
+        </button>
+      </div>
+    </section>
+  </form>
+</div>

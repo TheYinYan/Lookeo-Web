@@ -14,6 +14,8 @@ export interface OutfitItem {
 export interface Outfit {
   id: number;
   name: string;
+  description: string | null;
+  favorite: boolean;
   createdAt: string;
   items: OutfitItem[];
 }

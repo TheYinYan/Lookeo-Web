@@ -165,6 +165,17 @@ export class OutfitFormComponent implements OnInit {
       return;
     }
 
+    const selectedItems = this.selectedIds
+      .map((id) => this.availableItems.find((item) => item.id === id))
+      .filter((item): item is Item => item != null);
+    const validationError =
+      this.outfitsService.validateComposition(selectedItems);
+
+    if (validationError) {
+      this.errorMessage = validationError;
+      return;
+    }
+
     this.isSaving = true;
     this.errorMessage = '';
 

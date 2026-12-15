@@ -6,6 +6,7 @@ import {
   CreateOutfitPayload,
   UpdateOutfitPayload,
 } from '../models/outfits';
+import { Item } from '../models/items';
 
 @Injectable({
   providedIn: 'root',
@@ -58,6 +59,25 @@ export class OutfitsService {
     });
   }
 
+  validateComposition(items: Item[]): string | null {
+    const counts = items.reduce<Map<string, number>>((result, item) => {
+      result.set(item.category, (result.get(item.category) ?? 0) + 1);
+      return result;
+    }, new Map());
+
+    const hasRequiredItems = [
+      'Parte superior',
+      'Parte inferior',
+      'Calzado',
+    ].every((category) => counts.get(category) === 1);
+    const hasTooManyAccessories =
+      (counts.get('Complementos') ?? 0) > 1;
+
+    return hasRequiredItems && !hasTooManyAccessories
+      ? null
+      : 'Selecciona una prenda superior, una inferior, un calzado y, como máximo, un complemento.';
+  }
+
   private buildBody(
     data: CreateOutfitPayload | UpdateOutfitPayload,
     images: File[],
@@ -67,7 +87,7 @@ export class OutfitsService {
     const body = new FormData();
     body.append('data', JSON.stringify(data));
     for (const image of images) {
-      body.append('images', image);
+      body.append('image', image);
     }
     return body;
   }

@@ -6,6 +6,7 @@ import {
   CreateOutfitPayload,
   UpdateOutfitPayload,
 } from '../models/outfits';
+import { Item } from '../models/items';
 
 @Injectable({
   providedIn: 'root',
@@ -31,14 +32,23 @@ export class OutfitsService {
     });
   }
 
-  postOutfit(data: CreateOutfitPayload): Observable<Outfit> {
-    return this.http.post<Outfit>(this.apiUrl, data, {
+  postOutfit(
+    data: CreateOutfitPayload,
+    images: File[] = [],
+  ): Observable<Outfit> {
+    const body = this.buildBody(data, images);
+    return this.http.post<Outfit>(this.apiUrl, body, {
       headers: this.getHeaders(),
     });
   }
 
-  putOutfit(id: number, data: UpdateOutfitPayload): Observable<Outfit> {
-    return this.http.put<Outfit>(`${this.apiUrl}/${id}`, data, {
+  putOutfit(
+    id: number,
+    data: UpdateOutfitPayload,
+    images: File[] = [],
+  ): Observable<Outfit> {
+    const body = this.buildBody(data, images);
+    return this.http.put<Outfit>(`${this.apiUrl}/${id}`, body, {
       headers: this.getHeaders(),
     });
   }
@@ -47,5 +57,19 @@ export class OutfitsService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`, {
       headers: this.getHeaders(),
     });
+  }
+
+  private buildBody(
+    data: CreateOutfitPayload | UpdateOutfitPayload,
+    images: File[],
+  ): CreateOutfitPayload | UpdateOutfitPayload | FormData {
+    if (!images.length) return data;
+
+    const body = new FormData();
+    body.append('data', JSON.stringify(data));
+    for (const image of images) {
+      body.append('images', image);
+    }
+    return body;
   }
 }

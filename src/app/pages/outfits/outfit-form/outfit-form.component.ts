@@ -1,12 +1,13 @@
 import { Component, inject, input, OnInit } from '@angular/core';
 import { OutfitsService } from '../../../services/outfits.service';
 import { ItemsService } from '../../../services/items.service';
-import { DEFAULT_OUTFITS_IMAGE_URL } from '../../../models/outfits-options';
+import { DEFAULT_OUTFITS_IMAGE_URL, OUTFITS_SEASONS, OUTFITS_STYLES } from '../../../models/outfits-options';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Item } from '../../../models/items';
 import { ITEM_TYPES_BY_CATEGORY } from '../../../models/item-options';
+import { CreateOutfitPayload } from '../../../models/outfits';
 
 type CategoryKey = 'top' | 'bottom' | 'shoes' | 'accessories';
 
@@ -32,7 +33,8 @@ export class OutfitFormComponent implements OnInit {
   private readonly itemsService = inject(ItemsService);
   private readonly router = inject(Router);
 
-  readonly defaultImg = DEFAULT_OUTFITS_IMAGE_URL;
+  readonly seasons = OUTFITS_SEASONS;
+  readonly styles = OUTFITS_STYLES;
 
   availableItems: Item[] = [];
   selectedByCategory: Record<CategoryKey, number | null> = {
@@ -47,11 +49,14 @@ export class OutfitFormComponent implements OnInit {
   errorMessage = '';
   uploadError = '';
   previewUrl = DEFAULT_OUTFITS_IMAGE_URL;
-  hasCustomImage = false;
   selectedFile: File | null = null;
+  currentFavorite = false;
 
   form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(1)]],
+    season: ['', Validators.required],
+    style: ['', Validators.required],
+    description: [''],
   });
 
   ngOnInit(): void {
@@ -107,13 +112,20 @@ export class OutfitFormComponent implements OnInit {
     this.isLoading = true;
     this.outfitsService.getOutfit(id).subscribe({
       next: (data) => {
-        this.form.patchValue({ name: data.name });
+        this.form.patchValue({
+          name: data.name,
+          season: data.season[0] ?? '',
+          style: data.style[0] ?? '',
+          description: data.description ?? '',
+        });
 
         for (const item of data.items) {
           const cat = this.categorize(item);
           if (cat) this.selectedByCategory[cat] = item.id;
         }
 
+        this.previewUrl = data.imageUrl || DEFAULT_OUTFITS_IMAGE_URL;
+        this.currentFavorite = data.favorite;
         this.isLoading = false;
       },
       error: () => {
@@ -153,19 +165,14 @@ export class OutfitFormComponent implements OnInit {
       return;
     }
 
-    const itemIds = this.selectedIds;
-    if (itemIds.length < 2) {
-      this.errorMessage = 'Debes seleccionar al menos dos prendas.';
-      return;
-    }
-
     this.isSaving = true;
     this.errorMessage = '';
 
-    const data = { name: this.form.getRawValue().name, itemIds };
+    const data = this.buildPayload();
+    const images = this.selectedFile ? [this.selectedFile] : [];
     const request$ = this.isEditMode()
-      ? this.outfitsService.putOutfit(this.outfitId()!, data)
-      : this.outfitsService.postOutfit(data);
+      ? this.outfitsService.putOutfit(this.outfitId()!, data, images)
+      : this.outfitsService.postOutfit(data, images);
 
     request$.subscribe({
       next: () => {
@@ -180,6 +187,19 @@ export class OutfitFormComponent implements OnInit {
             : 'Error al guardar. Inténtalo de nuevo.';
       },
     });
+  }
+
+  private buildPayload(): CreateOutfitPayload {
+    const value = this.form.getRawValue();
+
+    return {
+      name: value.name.trim(),
+      description: value.description.trim(),
+      season: [value.season],
+      style: [value.style],
+      favorite: this.currentFavorite,
+      itemIds: this.selectedIds,
+    };
   }
 
   onFileSelected(event: Event): void {
@@ -202,7 +222,6 @@ export class OutfitFormComponent implements OnInit {
     }
 
     this.selectedFile = file;
-    this.hasCustomImage = true;
     this.previewUrl = URL.createObjectURL(file);
     input.value = '';
   }

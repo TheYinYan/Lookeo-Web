@@ -26,6 +26,7 @@ export class OutfitsComponent {
   IsError: boolean = false;
   openMenuId: number | null = null;
 
+  readonly defaultImg = DEFAULT_OUTFITS_IMAGE_URL;
   readonly seasons =  OUTFITS_SEASONS;
   readonly styles = OUTFITS_STYLES;
 
@@ -84,14 +85,14 @@ export class OutfitsComponent {
   }
 
   toggleFavorite(outfit: Outfit) {
-    const updatedOutfit = { ...outfit, favorite: !outfit.favorite };
-    this.outfitsService.putOutfit(outfit.id, updatedOutfit).subscribe({
-      next: (data) => {
-        outfit.favorite = data.favorite;
+    const nextValue = !outfit.favorite
+    this.outfitsService.putOutfit(outfit.id, {favorite:nextValue}).subscribe({
+      next: (updated) => {
+        outfit.favorite = updated.favorite ?? nextValue;
       },
-      error: (error) => {
-        console.error('Error updating favorite status:', error);
-        alert('No se pudo actualizar el estado de favorito.');
+      error: () => {
+        outfit.favorite = !nextValue;
+        alert('No se pudo actualizar el favorito');
       },
     });
   }

@@ -86,7 +86,7 @@
               class="block h-full w-full cursor-default"
             >
               <img
-                [src]="imgUrl"
+                [src]="outfit.imageUrl || defaultImg"
                 [alt]="outfit.name"
                 class="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
               />

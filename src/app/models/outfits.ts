@@ -14,20 +14,23 @@ export interface OutfitItem {
 export interface Outfit {
   id: number;
   name: string;
-  description: string | null;
+  description?: string;
+  season: string[];
+  style: string[];
   favorite: boolean;
+  imageUrl?: string;
   createdAt: string;
   items: OutfitItem[];
 }
 
 export interface CreateOutfitPayload {
   name: string;
+  description: string;
+  season: string[];
+  style: string[];
+  favorite: boolean;
+  imageUrl?: string;
   itemIds: number[];
 }
 
-export interface UpdateOutfitPayload {
-  name?: string;
-  itemIds?: number[];
-  // description?: string;
-  // favorite?: boolean;
-}
+export type UpdateOutfitPayload = Partial<CreateOutfitPayload>;

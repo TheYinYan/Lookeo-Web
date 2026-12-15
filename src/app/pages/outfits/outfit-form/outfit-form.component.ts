@@ -61,12 +61,12 @@ export class OutfitFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadAvailableItems();
-    if (this.isEditMode() && this.outfitId() != null) {
+    if (this.isEditMode && this.outfitId() != null) {
       this.loadOutfit(this.outfitId()!);
     }
   }
 
-  isEditMode(): boolean {
+  get isEditMode(): boolean {
     return this.mode() === 'edit';
   }
 
@@ -186,7 +186,7 @@ export class OutfitFormComponent implements OnInit {
 
     const data = this.buildPayload();
     const images = this.selectedFile ? [this.selectedFile] : [];
-    const request$ = this.isEditMode()
+    const request$ = this.isEditMode
       ? this.outfitsService.putOutfit(this.outfitId()!, data, images)
       : this.outfitsService.postOutfit(data, images);
 

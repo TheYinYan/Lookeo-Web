@@ -1,10 +1,10 @@
 <div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:py-10">
   <header class="mb-7">
     <p class="mb-2 text-[10px] font-semibold tracking-[0.24em] text-lookeo-gold">
-      {{ isEditMode() ? 'EDITAR OUTFIT' : 'PRUEBA NUEVAS POSIBILIDADES' }}
+      {{ isEditMode ? 'EDITAR OUTFIT' : 'PRUEBA NUEVAS POSIBILIDADES' }}
     </p>
     <h1 class="font-display text-4xl font-normal tracking-wide text-lookeo-white sm:text-5xl">
-      {{ form.controls.name.value || 'Nuevo outfit' }}
+      {{ isEditMode ? 'Editar outfit' : 'Nuevo outfit' }}
     </h1>
     <p class="mt-2 text-xs text-lookeo-gray">
       Tus prendas, tu foto y un conjunto que se siente como tú.
@@ -110,24 +110,20 @@
               {{ group.label }}
             </label>
             @if (getSelectedItem(group.key); as item) {
-              <article class="mt-3 flex overflow-hidden rounded-xl bg-lookeo-dark-gray ring-1 ring-lookeo-white/10">
-                <img
-                  [src]="item.imgUrl[0]"
-                  [alt]="item.type"
-                  class="h-24 w-24 object-cover"
-                />
-                <div class="min-w-0 p-3">
-                  <h3 class="truncate text-sm font-medium text-lookeo-white">
-                    {{ item.type }}
-                  </h3>
-                  <p class="mt-1 text-[10px] text-lookeo-gray">
-                    {{ item.category }} · {{ item.color.join(', ') }}
-                  </p>
-                  <p class="mt-1 truncate text-[10px] text-lookeo-gray">
-                    {{ item.season.join(', ') }} · {{ item.style.join(', ') }}
-                  </p>
-                </div>
-              </article>
+            <article class="mt-3 flex overflow-hidden rounded-xl bg-lookeo-dark-gray ring-1 ring-lookeo-white/10">
+              <img [src]="item.imgUrl[0]" [alt]="item.type" class="h-24 w-24 object-cover" />
+              <div class="min-w-0 p-3">
+                <h3 class="truncate text-sm font-medium text-lookeo-white">
+                  {{ item.type }}
+                </h3>
+                <p class="mt-1 text-[10px] text-lookeo-gray">
+                  {{ item.category }} · {{ item.color.join(', ') }}
+                </p>
+                <p class="mt-1 truncate text-[10px] text-lookeo-gray">
+                  {{ item.season.join(', ') }} · {{ item.style.join(', ') }}
+                </p>
+              </div>
+            </article>
             }
             <select class="select mt-4 h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
               [value]="selectedByCategory[group.key] ?? ''"
@@ -160,7 +156,7 @@
         <button type="submit"
           class="btn h-12 w-full max-w-xs rounded-xl border-0 bg-lookeo-gold text-sm font-semibold text-lookeo-black disabled:opacity-50"
           [disabled]="isSaving">
-          {{ isSaving ? 'Guardando...' : isEditMode() ? 'Guardar cambios' : 'Crear outfit' }}
+          {{ isSaving ? 'Guardando...' : isEditMode ? 'Guardar cambios' : 'Crear outfit' }}
         </button>
       </div>
     </section>

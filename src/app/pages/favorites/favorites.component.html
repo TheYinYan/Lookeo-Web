@@ -59,13 +59,13 @@
         @for (item of favoriteItems; track item.id) {
         <article class="overflow-hidden rounded-xl bg-lookeo-surface">
           <div class="group relative aspect-4/5 overflow-hidden bg-lookeo-dark-gray">
-            <a [routerLink]="['/wardrobe/item', item.id]" class="block h-full w-full">
+            <a [routerLink]="['/wardrobe/item', item.id]" class="block cursor-default h-full w-full">
               <img [src]="item.imgUrl[0]" [alt]="item.type"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             </a>
 
             <button type="button"
-              class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
+              class="absolute right-2 top-2 cursor-pointer grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
               [attr.aria-label]="'Quitar ' + item.type + ' de favoritos'" (click)="toggleFavorite(item)">
               ♥
             </button>
@@ -129,13 +129,13 @@
         @for (outfit of favoriteOutfits; track outfit.id) {
         <article class="overflow-hidden rounded-xl bg-lookeo-surface">
           <div class="group relative aspect-4/5 overflow-hidden bg-lookeo-dark-gray">
-            <a [routerLink]="['/outfits', outfit.id]" class="block h-full w-full">
+            <a [routerLink]="['/outfits', outfit.id]" class="block cursor-default h-full w-full">
               <img [src]="outfit.imageUrl" [alt]="outfit.name"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             </a>
 
             <button type="button"
-              class="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
+              class="absolute cursor-pointer right-2 top-2 grid size-8 place-items-center rounded-full bg-lookeo-gold text-lg leading-none text-lookeo-black shadow"
               [attr.aria-label]="'Quitar ' + outfit.name"
               (click)="toggleFavoriteOutfit(outfit)">
               ♥

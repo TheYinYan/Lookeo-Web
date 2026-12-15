@@ -70,12 +70,10 @@ export class OutfitsService {
       'Parte inferior',
       'Calzado',
     ].every((category) => counts.get(category) === 1);
-    const hasTooManyAccessories =
-      (counts.get('Complementos') ?? 0) > 1;
 
-    return hasRequiredItems && !hasTooManyAccessories
+    return hasRequiredItems
       ? null
-      : 'Selecciona una prenda superior, una inferior, un calzado y, como máximo, un complemento.';
+      : 'Selecciona una prenda superior, una inferior, un calzado y, como máximo';
   }
 
   private buildBody(

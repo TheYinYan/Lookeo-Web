@@ -101,6 +101,11 @@ export class OutfitFormComponent implements OnInit {
     );
   }
 
+  getSelectedItem(key: CategoryKey): Item | null {
+    const id = this.selectedByCategory[key];
+    return this.availableItems.find((item) => item.id === id) ?? null;
+  }
+
   private loadAvailableItems(): void {
     this.itemsService.getItems().subscribe({
       next: (items) => (this.availableItems = items),

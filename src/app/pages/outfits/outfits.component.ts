@@ -102,8 +102,12 @@ export class OutfitsComponent {
 
       const filtered = this.outfits.filter((outfit) => {
       const matchesSearch = !q || outfit.name.toLowerCase().includes(q) || (outfit.description ?? '').toLowerCase().includes(q);
+       const matchesSeason =
+        !this.filterSeason || outfit.season.includes(this.filterSeason);
+      const matchesStyle =
+        !this.filterStyle || outfit.style.includes(this.filterStyle);
 
-      return matchesSearch;
+      return matchesSearch && matchesSeason && matchesStyle;
     });
 
     return filtered.sort((a, b) => {

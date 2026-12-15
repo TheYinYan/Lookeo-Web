@@ -6,7 +6,6 @@ import {
   CreateOutfitPayload,
   UpdateOutfitPayload,
 } from '../models/outfits';
-import { Item } from '../models/items';
 
 @Injectable({
   providedIn: 'root',

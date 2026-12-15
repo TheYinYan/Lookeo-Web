@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { Item } from '../../models/items';
 import { ItemsService } from '../../services/items.service';
 import { RouterLink } from '@angular/router';
+import { OutfitsService } from '../../services/outfits.service';
+import { Outfit } from '../../models/outfits';
 
 @Component({
   selector: 'app-favorites',
@@ -11,6 +13,7 @@ import { RouterLink } from '@angular/router';
 })
 export class FavoritesComponent implements OnInit {
   items: Item[] = [];
+  outfits: Outfit[] = [];
   isLoading = true;
   errorMessage = '';
   search = '';
@@ -18,14 +21,19 @@ export class FavoritesComponent implements OnInit {
 
   private readonly pendingFavoriteIds = new Set<number>();
 
-  constructor(private readonly itemsService: ItemsService) {}
+  constructor(private readonly itemsService: ItemsService, private readonly outfitsService: OutfitsService) { }
 
   ngOnInit(): void {
     this.loadItems();
+    this.loadOutfits();
   }
 
   get favoriteItems(): Item[] {
     return this.items.filter((item) => item.favorite);
+  }
+
+  get favoriteOutfits(): Outfit[] {
+    return this.outfits.filter((Outfit) => Outfit.favorite);
   }
 
   get filteredFavoriteItems(): Item[] {
@@ -48,10 +56,6 @@ export class FavoritesComponent implements OnInit {
         const difference = this.getTimestamp(b) - this.getTimestamp(a);
         return this.sortOrder === 'newest' ? difference : -difference;
       });
-  }
-
-  isFavoritePending(itemId: number): boolean {
-    return this.pendingFavoriteIds.has(itemId);
   }
 
   toggleFavorite(item: Item): void {
@@ -79,6 +83,19 @@ export class FavoritesComponent implements OnInit {
     });
   }
 
+  toggleFavoriteOutfit(outfit: Outfit) {
+    const nextValue = !outfit.favorite
+    this.outfitsService.putOutfit(outfit.id, {favorite:nextValue}).subscribe({
+      next: (updated) => {
+        outfit.favorite = updated.favorite ?? nextValue;
+      },
+      error: () => {
+        outfit.favorite = !nextValue;
+        alert('No se pudo actualizar el favorito');
+      },
+    });
+  }
+
   private loadItems(): void {
     this.isLoading = true;
     this.errorMessage = '';
@@ -86,6 +103,24 @@ export class FavoritesComponent implements OnInit {
     this.itemsService.getItems().subscribe({
       next: (items) => {
         this.items = items;
+        this.isLoading = false;
+      },
+      error: (error: unknown) => {
+        this.isLoading = false;
+        this.errorMessage =
+          'No se pudieron cargar tus favoritos. Inténtalo de nuevo.';
+        console.error('Error al cargar favoritos:', error);
+      },
+    });
+  }
+
+  private loadOutfits(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.outfitsService.getOutfits().subscribe({
+      next: (outfit) => {
+        this.outfits = outfit;
         this.isLoading = false;
       },
       error: (error: unknown) => {

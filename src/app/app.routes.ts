@@ -13,6 +13,7 @@ import { authGuard } from './pages/auth/guards/authGuard';
 import { guestGuard } from './pages/auth/guards/guestGuard';
 import { ErrorComponent } from './pages/error/error.component';
 import { ProbadorComponent } from './pages/probador/probador.component';
+import { NewOutfitComponent } from './pages/outfits/new-outfit/new-outfit.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -24,6 +25,7 @@ export const routes: Routes = [
   { path: 'wardrobe', component: WardrobeComponent, canActivate: [authGuard]},
   { path: 'favoritos', component: FavoritesComponent, canActivate: [authGuard] },
   { path: 'probador', component: ProbadorComponent, canActivate: [authGuard] },
+  { path: 'outfits/new', component: NewOutfitComponent, canActivate: [authGuard]},
   { path: 'outfits/:id', component: DetailOutfitComponent, canActivate: [authGuard]},
   { path: 'outfits', component: OutfitsComponent, canActivate: [authGuard]},
   { path: 'profile', component: ProfileComponent, canActivate: [authGuard] },

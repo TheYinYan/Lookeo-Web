@@ -1,4 +1,4 @@
-export const ITEM_COLORS = ['Blanco', 'Negro', 'Azul', 'Rojo'] as const;
+export const ITEM_COLORS = ['Blanco', 'Negro', 'Azul', 'Rojo','Marrón'] as const;
 export const ITEM_SEASONS = ['Primavera', 'Verano', 'Otoño', 'Invierno'] as const;
 export const ITEM_STYLES = ['Casual', 'Formal', 'Deportivo'] as const;
 

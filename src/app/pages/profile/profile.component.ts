@@ -5,6 +5,7 @@ import { ItemsService } from '../../services/items.service';
 import { ProfileService } from '../../services/profile.service';
 import { FormsModule } from '@angular/forms';
 import { Item } from '../../models/items';
+import { OutfitsService } from '../../services/outfits.service';
 
 @Component({
   selector: 'app-profile',
@@ -14,6 +15,7 @@ import { Item } from '../../models/items';
 export class ProfileComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly itemsService = inject(ItemsService);
+  private readonly outfitsService = inject(OutfitsService);
   private readonly profileService = inject(ProfileService);
 
   userName = 'Usuario';
@@ -47,6 +49,7 @@ export class ProfileComponent implements OnInit {
 
     this.loadProfile(session.user.id);
     this.loadItemsCount();
+    this.loadOutfitsCount();
   }
 
   logout(): void {
@@ -80,6 +83,17 @@ export class ProfileComponent implements OnInit {
       error: () => {
         this.itemsCount = 0;
         this.habitualStyle = 'casual';
+      },
+    });
+  }
+
+  private loadOutfitsCount(): void {
+    this.outfitsService.getOutfits().subscribe({
+      next: (outfits) => {
+        this.outfitsCount = outfits.length;
+      },
+      error: () => {
+        this.outfitsCount = 0;
       },
     });
   }

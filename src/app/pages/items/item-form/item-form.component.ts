@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, input } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CreateItemPayload } from '../../../models/items';
@@ -23,8 +23,8 @@ import { ItemsService } from '../../../services/items.service';
   templateUrl: './item-form.component.html',
 })
 export class ItemFormComponent implements OnInit {
-  @Input({ required: true }) mode!: 'create' | 'edit';
-  @Input() itemId: number | null = null;
+  mode = input.required<'create' | 'edit'>();
+  itemId = input<number | null>();
 
   private readonly fb = inject(FormBuilder);
   private readonly itemsService = inject(ItemsService);
@@ -54,12 +54,12 @@ export class ItemFormComponent implements OnInit {
   });
 
   get isEditMode(): boolean {
-    return this.mode === 'edit';
+    return this.mode() === 'edit';
   }
 
   ngOnInit(): void {
-    if (this.isEditMode && this.itemId != null) {
-      this.loadItem(this.itemId);
+    if (this.isEditMode && this.itemId() != null) {
+      this.loadItem(this.itemId()!);
     }
   }
 
@@ -115,8 +115,8 @@ export class ItemFormComponent implements OnInit {
     const images = this.selectedFile ? [this.selectedFile] : [];
 
     const request$ =
-      this.isEditMode && this.itemId != null
-        ? this.itemsService.putItem(this.itemId, data, images)
+      this.isEditMode && this.itemId() != null
+        ? this.itemsService.putItem(this.itemId()!, data, images)
         : this.itemsService.postItem(data, images);
 
     request$.subscribe({

@@ -18,7 +18,7 @@ export class Header2Component {
   }
 
   checkRoute(url: string): boolean {
-    return !isNaN(Number(url.split('/')[3]));
+    return !isNaN(Number(url.split('/')[3])) || !isNaN(Number(url.split('/')[2]));
   }
 
   logout(): void {

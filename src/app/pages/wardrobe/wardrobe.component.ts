@@ -70,7 +70,6 @@ export class WardrobeComponent {
       this.itemsService.deleteItem(id).subscribe({
         next: () => {
           this.openMenuId = null;
-          console.log('Prenda eliminada');
           this.getItems();
         },
         error: (err) => {
@@ -84,8 +83,6 @@ export class WardrobeComponent {
   getItems() {
     this.itemsService.getItems().subscribe({
       next: (data) => {
-        console.log(data);
-
         this.items = data;
         this.isLoading = false;
       },

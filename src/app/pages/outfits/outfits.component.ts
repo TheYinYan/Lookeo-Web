@@ -42,7 +42,6 @@ export class OutfitsComponent {
   getOutfits() {
     this.outfitsService.getOutfits().subscribe({
       next: (data) => {
-        console.log(data);
         this.outfits = data;
         this.isLoading = false;
       },

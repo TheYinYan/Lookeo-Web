@@ -13,7 +13,7 @@ import { Item } from '../models/items';
 })
 export class OutfitsService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/outfits';
+  private apiUrl = 'https://server-lookeo.vercel.app/api/outfits';
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('token') ?? '';

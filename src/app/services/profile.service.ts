@@ -9,7 +9,7 @@ import { ProfileUser, UpdateProfilePayload } from '../models/profile';
 })
 export class ProfileService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api/users';
+  private readonly apiUrl = 'https://server-lookeo.vercel.app/api/users';
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('token') ?? '';

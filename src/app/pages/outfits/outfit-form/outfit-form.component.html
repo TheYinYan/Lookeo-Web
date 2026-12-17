@@ -51,7 +51,7 @@
       </div>
     </section>
 
-    <section class="flex flex-col gap-6 lg:overflow-y-auto lg:pr-4">
+    <section class="flex flex-col gap-6 lg:overflow-y-auto lg:pl-1 lg:pr-4">
       <div>
         <h2 class="font-display text-2xl text-lookeo-white">Personaliza tu outfit</h2>
         <p class="mt-1 text-xs text-lookeo-gray">
@@ -64,7 +64,7 @@
           Nombre del outfit
         </label>
         <input id="outfit-name" formControlName="name"
-          class="input h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
+          class="input h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold"
           placeholder="Ej. Casual de entretiempo" />
         @if (form.controls.name.invalid && form.controls.name.touched) {
         <p class="mt-1.5 text-[10px] text-error">El nombre es obligatorio.</p>
@@ -76,13 +76,13 @@
           Descripción
         </label>
         <textarea id="outfit-description" formControlName="description"
-          class="textarea min-h-24 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
+          class="textarea min-h-24 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold"
           placeholder="Describe cuándo y cómo quieres usar este outfit"></textarea>
       </div>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label class="form-control w-full">
           <span class="label-text mb-1 text-lookeo-gray">Temporada</span>
-          <select class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white" formControlName="season">
+          <select class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold" formControlName="season">
             <option value disabled>Selecciona</option>
             @for (s of seasons; track s) {
             <option [value]="s">{{ s }}</option>
@@ -95,7 +95,7 @@
 
         <label class="form-control w-full">
           <span class="label-text mb-1 text-lookeo-gray">Estilo</span>
-          <select class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white" formControlName="style">
+          <select class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold" formControlName="style">
             <option value disabled>Selecciona</option>
             @for (st of styles; track st) {
             <option [value]="st">{{ st }}</option>

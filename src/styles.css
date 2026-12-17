@@ -91,3 +91,35 @@ select {
   font: inherit;
 }
 
+.input,
+.textarea,
+.select {
+  --input-color: var(--lookeo-gold);
+}
+
+.input:focus,
+.input:focus-visible,
+.textarea:focus,
+.textarea:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 1px var(--lookeo-gold) !important;
+}
+
+.select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.select:open,
+.select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 0 0 1px var(--lookeo-gold) !important;
+}
+
+.select::picker(select) {
+  position-area: bottom span-right !important;
+  margin-top: 4px;
+}
+

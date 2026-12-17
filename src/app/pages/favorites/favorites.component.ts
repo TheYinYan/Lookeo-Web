@@ -85,6 +85,7 @@ export class FavoritesComponent implements OnInit {
 
   toggleFavoriteOutfit(outfit: Outfit) {
     const nextValue = !outfit.favorite
+    outfit.favorite = nextValue;
     this.outfitsService.putOutfit(outfit.id, {favorite:nextValue}).subscribe({
       next: (updated) => {
         outfit.favorite = updated.favorite ?? nextValue;

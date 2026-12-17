@@ -24,12 +24,12 @@
 
   <div class="mb-6 grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px_180px]">
     <div>
-      <label for="wardrobe-search" class="sr-only">Buscar una prenda</label>
+      <label for="wardrobe-search" class="sr-only">Buscar un outfit</label>
       <input
         id="wardrobe-search"
         type="text"
         class="input h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
-        placeholder="Buscar una prenda..."
+        placeholder="Buscar una outfit..."
         [(ngModel)]="search"
       />
     </div>
@@ -72,7 +72,7 @@
     <p class="rounded-xl bg-lookeo-white/4 p-5 text-xs text-lookeo-gray">
       Cargando prendas...
     </p>
-  } @else {
+    } @else {
     <div class="grid grid-cols-2 gap-3 pb-4 md:grid-cols-3 lg:grid-cols-4">
       @for (outfit of filteredOutfits; track outfit.id) {
         <article

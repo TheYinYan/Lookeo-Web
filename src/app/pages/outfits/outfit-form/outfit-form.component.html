@@ -11,6 +11,9 @@
     </p>
   </header>
 
+  @if (isLoading) {
+  <p class="p-8 text-center text-lookeo-gray">Cargando outfit...</p>
+  } @else {
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-1 gap-10 lg:grid-cols-2">
     <section class="flex flex-col items-center gap-4 lg:items-start">
       <div
@@ -126,11 +129,10 @@
             </article>
             }
             <select class="select mt-4 h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
-              [value]="selectedByCategory[group.key] ?? ''"
               (change)="onCategoryChange(group.key, $any($event.target).value)">
-              <option value="">Sin seleccionar</option>
+              <option value="" [selected]="selectedByCategory[group.key] == null">Sin seleccionar</option>
               @for (item of group.items; track item.id) {
-              <option [value]="item.id">
+              <option [value]="item.id" [selected]="item.id === selectedByCategory[group.key]">
                 {{ item.category }} · {{ item.color.join(', ') }} ·
                 {{ item.season.join(', ') }} · {{ item.style.join(', ') }}
               </option>
@@ -161,4 +163,5 @@
       </div>
     </section>
   </form>
+  }
 </div>

@@ -84,6 +84,15 @@ body {
   color: var(--lookeo-white);
 }
 
+html::-webkit-scrollbar, .edit-outfit::-webkit-scrollbar {
+  display: none;
+}
+
+html, .edit-outfit {
+  scrollbar-width: none;
+  overflow-y: auto;
+}
+
 button,
 input,
 textarea,

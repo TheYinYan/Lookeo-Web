@@ -28,6 +28,10 @@ export class FavoritesComponent implements OnInit {
     this.loadOutfits();
   }
 
+  get favorite(): number{
+    return (this.favoriteItems.length + this.favoriteOutfits.length)
+  }
+
   get favoriteItems(): Item[] {
     return this.items.filter((item) => item.favorite);
   }

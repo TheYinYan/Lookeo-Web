@@ -15,20 +15,21 @@
     <div class="flex items-center gap-3 pb-1 text-xs">
       <span class="text-2xl leading-none text-lookeo-gold" aria-hidden="true">♡</span>
       <div>
-        <p class="text-lookeo-white">{{ favoriteItems.length }} favoritos</p>
-        <p class="mt-1 text-[10px] text-lookeo-gray">prendas y looks</p>
+        <p class="text-lookeo-white">{{ favorite }} Favoritos</p>
+        <p class="mt-1 text-[10px] text-lookeo-gray">Prendas y Outfits</p>
       </div>
     </div>
   </header>
 
   <div class="mb-8 flex flex-col gap-3 sm:flex-row">
-    <label class="relative block flex-1">
-      <span class="sr-only">Buscar en tus favoritos</span>
-      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-3xl text-lookeo-gray"
-        aria-hidden="true">⌕</span>
-      <input type="search" placeholder="Buscar en tus favoritos..."
-        class="input h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray pl-10 text-xs text-lookeo-white" />
-    </label>
+      <label for="wardrobe-search" class="sr-only">Buscar en tus favoritos</label>
+      <input
+        id="wardrobe-search"
+        type="text"
+        class="input h-11 w-full rounded-xl border-0 bg-lookeo-dark-gray text-lookeo-white"
+        placeholder="Buscar en tus favoritos..."
+        [(ngModel)]="search"
+      />
 
     <label>
       <span class="sr-only">Ordenar favoritos</span>
@@ -46,7 +47,7 @@
           Prendas favoritas
         </h2>
         <span class="text-[10px] text-lookeo-gold">
-          {{ favoriteItems.length }} prendas
+          {{ favoriteItems.length }} Prendas
         </span>
       </div>
 
@@ -117,7 +118,7 @@
         <h2 id="outfits-title" class="text-sm font-medium text-lookeo-white">
           Outfits favoritos
         </h2>
-        <span class="text-[10px] text-lookeo-gold">{{favoriteOutfits.length}}</span>
+        <span class="text-[10px] text-lookeo-gold">{{favoriteOutfits.length}} Outfits</span>
       </div>
 
       @if (isLoading) {
@@ -163,7 +164,7 @@
       }
 
       <div class="mt-5 flex items-center justify-between gap-3 text-[10px]">
-        <span class="text-lookeo-gray">2 outfits guardados en favoritos</span>
+        <span class="text-lookeo-gray">{{favoriteOutfits.length}} favoritos de tus outfits</span>
         <a routerLink="/outfits"
           class="inline-flex items-center gap-2 text-lookeo-gold transition hover:brightness-125">
           Ver mis outfits

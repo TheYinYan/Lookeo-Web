@@ -51,6 +51,8 @@ export class OutfitFormComponent implements OnInit {
   previewUrl = DEFAULT_OUTFITS_IMAGE_URL;
   selectedFile: File | null = null;
   currentFavorite = false;
+  pickerOpen = false;
+  pickerCategory: CategoryKey | null = null;
 
   form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(1)]],
@@ -140,6 +142,25 @@ export class OutfitFormComponent implements OnInit {
     });
   }
 
+  openPicker(key: CategoryKey): void {
+  this.pickerCategory = key;
+  this.pickerOpen = true;
+  }
+
+  closePicker(): void {
+    this.pickerOpen = false;
+    this.pickerCategory = null;
+  }
+
+  selectItem(key: CategoryKey, item: Item): void {
+    this.selectedByCategory[key] = item.id;
+    this.closePicker();
+  }
+
+  get pickerGroup(): CategoryGroup | null {
+    return this.groupedItems.find(g => g.key === this.pickerCategory) ?? null;
+  }
+
   private categorize(item: { type?: string; category?: string }): CategoryKey | null {
     const category = Object.entries(ITEM_TYPES_BY_CATEGORY).find(
       ([name, types]) =>
@@ -158,10 +179,6 @@ export class OutfitFormComponent implements OnInit {
       default:
         return null;
     }
-  }
-
-  onCategoryChange(key: CategoryKey, value: string): void {
-    this.selectedByCategory[key] = value ? Number(value) : null;
   }
 
   onSubmit(): void {

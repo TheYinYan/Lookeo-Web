@@ -16,9 +16,9 @@
   } @else {
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid min-h-0 flex-1 grid-cols-1 gap-10 lg:grid-cols-2">
     <section class="flex min-h-0 flex-col items-center gap-3 lg:items-start">
-      <div class="min-h-0 w-full max-w-[380px] flex-1 overflow-hidden rounded-xl bg-lookeo-dark-gray ring-1 ring-lookeo-white/10">
-        <img [src]="previewUrl" [alt]="form.controls.name.value"
-          class="h-full w-full object-cover" />
+      <div
+        class="min-h-0 w-full max-w-[380px] flex-1 overflow-hidden rounded-xl bg-lookeo-dark-gray ring-1 ring-lookeo-white/10">
+        <img [src]="previewUrl" [alt]="form.controls.name.value" class="h-full w-full object-cover" />
       </div>
 
       <label for="item-photo-input" class="sr-only">Subir foto del outfit</label>
@@ -26,7 +26,8 @@
         (change)="onFileSelected($event)" />
 
       <div class="flex shrink-0 flex-col items-center gap-1.5 lg:items-start">
-        <button type="button" class="btn btn-sm border-0 bg-lookeo-dark-gray text-lookeo-white" (click)="fileInput.click()">
+        <button type="button" class="btn btn-sm border-0 bg-lookeo-dark-gray text-lookeo-white"
+          (click)="fileInput.click()">
           Subir foto
         </button>
 
@@ -38,12 +39,15 @@
         </p>
       </div>
 
-      <div class="mt-1 flex w-full max-w-[380px] shrink-0 items-center justify-between gap-6 border-t border-lookeo-white/10 pt-4">
-        <button type="button" class="cursor-pointer border-0 bg-transparent text-xs text-lookeo-gray hover:text-lookeo-white"
+      <div
+        class="mt-1 flex w-full max-w-[380px] shrink-0 items-center justify-between gap-6 border-t border-lookeo-white/10 pt-4">
+        <button type="button"
+          class="cursor-pointer border-0 bg-transparent text-xs text-lookeo-gray hover:text-lookeo-white"
           (click)="cancel()">
           Cancelar
         </button>
-        <button type="submit" class="btn h-11 flex-1 rounded-xl border-0 bg-lookeo-gold text-sm font-semibold text-lookeo-black disabled:opacity-50"
+        <button type="submit"
+          class="btn h-11 flex-1 rounded-xl border-0 bg-lookeo-gold text-sm font-semibold text-lookeo-black disabled:opacity-50"
           [disabled]="isSaving">
           {{ isSaving ? 'Guardando...' : isEditMode ? 'Guardar cambios' :
           'Crear outfit' }}
@@ -82,7 +86,9 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label class="form-control w-full">
           <span class="label-text mb-1 text-lookeo-gray">Temporada</span>
-          <select class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold" formControlName="season">
+          <select
+            class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold"
+            formControlName="season">
             <option value disabled>Selecciona</option>
             @for (s of seasons; track s) {
             <option [value]="s">{{ s }}</option>
@@ -95,7 +101,9 @@
 
         <label class="form-control w-full">
           <span class="label-text mb-1 text-lookeo-gray">Estilo</span>
-          <select class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold" formControlName="style">
+          <select
+            class="select w-full border-0 bg-lookeo-dark-gray text-lookeo-white focus:outline-none focus:ring-1 focus:ring-lookeo-gold"
+            formControlName="style">
             <option value disabled>Selecciona</option>
             @for (st of styles; track st) {
             <option [value]="st">{{ st }}</option>
@@ -137,16 +145,18 @@
               </div>
             </article>
             }
-            <select class="select mt-4 h-12 w-full rounded-xl border-0 bg-lookeo-dark-gray text-sm text-lookeo-white"
-              (change)="onCategoryChange(group.key, $any($event.target).value)">
-              <option value selected]="selectedByCategory[group.key] == null">Sin seleccionar</option>
-              @for (item of group.items; track item.id) {
-              <option [value]="item.id" [selected]="item.id === selectedByCategory[group.key]">
-                {{ item.category }} · {{ item.color.join(', ') }} ·
-                {{ item.season.join(', ') }} · {{ item.style.join(', ') }}
-              </option>
-              }
-            </select>
+            <button type="button"
+              class="mt-4 flex h-12 w-full items-center justify-between rounded-xl bg-lookeo-dark-gray px-4 text-sm text-lookeo-white"
+              (click)="openPicker(group.key)">
+              <span>
+                @if (getSelectedItem(group.key); as item) {
+                {{ item.type }} · {{ item.color.join(', ') }}
+                } @else {
+                Elegir {{ group.label.toLowerCase() }}
+                }
+              </span>
+              <span class="text-lookeo-gold">›</span>
+            </button>
           </div>
           }
         </div>
@@ -159,5 +169,44 @@
       }
     </section>
   </form>
+  }
+  
+  @if (pickerOpen && pickerGroup; as group) {
+  <div class="fixed inset-0 z-50 flex flex-col bg-lookeo-black/95 backdrop-blur-sm">
+    <header class="flex items-center justify-between border-b border-lookeo-white/10 px-4 py-4 sm:px-8">
+      <div>
+        <p class="text-[10px] font-semibold tracking-[0.24em] text-lookeo-gold">
+          ELIGE {{ group.label.toUpperCase() }}
+        </p>
+        <h2 class="font-display text-2xl text-lookeo-white">{{ group.label }}</h2>
+      </div>
+      <button type="button" class="border-0 bg-transparent text-sm text-lookeo-gray hover:text-lookeo-white"
+        (click)="closePicker()">
+        Cerrar
+      </button>
+    </header>
+
+    <div class="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8">
+      @if (group.items.length === 0) {
+      <p class="text-sm text-lookeo-gray">No tienes prendas de este tipo todavía.</p>
+      } @else {
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        @for (item of group.items; track item.id) {
+        <button type="button"
+          class="overflow-hidden rounded-xl bg-lookeo-dark-gray text-left ring-1 ring-lookeo-white/10 transition hover:ring-lookeo-gold"
+          [class.ring-lookeo-gold]="selectedByCategory[group.key] === item.id" (click)="selectItem(group.key, item)">
+          <img [src]="item.imgUrl[0]" [alt]="item.type" class="aspect-square w-full object-cover" />
+          <div class="p-3">
+            <h3 class="truncate text-sm font-medium text-lookeo-white">{{ item.type }}</h3>
+            <p class="mt-1 text-[10px] text-lookeo-gray">
+              {{ item.category }} · {{ item.color.join(', ') }}
+            </p>
+          </div>
+        </button>
+        }
+      </div>
+      }
+    </div>
+  </div>
   }
 </div>

@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Item, CreateItemPayload, UpdateItemPayload } from '../models/items';
 import { inject, Injectable } from '@angular/core';
+import { DEFAULT_ITEM_IMAGE_URL } from '../models/item-options';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -21,6 +22,14 @@ export class ItemsService {
     data: Omit<CreateItemPayload, 'imgUrl'>,
     images: File[] = [],
   ): Observable<Item> {
+    if (!images.length) {
+      return this.http.post<Item>(
+        this.apiUrl,
+        { ...data, imgUrl: [DEFAULT_ITEM_IMAGE_URL] },
+        { headers: this.getHeaders() },
+      );
+    }
+
     const body = new FormData();
     body.append('data', JSON.stringify(data));
     for (const file of images) {
